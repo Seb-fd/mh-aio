@@ -1,3 +1,5 @@
+import charmSkillColors from '../../../src-tauri/data/charm_skill_colors.json'
+
 // Shared helpers for MH display logic — centralizes duplicated maps previously copied across ~6 routes.
 // Keep in sync with Rust ordering logic in src-tauri/src/db/queries.rs.
 export const SHARP_COLORS: Record<string, string> = {
@@ -207,4 +209,44 @@ export function buildWeaponForest<W extends WeaponNode>(
   for (const arr of childrenOf.values()) arr.sort(sortFn)
   const roots = weapons.filter((w) => !parentOf.has(w.id)).sort(sortFn)
   return { byId, parentOf, childrenOf, roots }
+}
+
+const CHARM_SKILL_COLORS: Record<string, string> =
+  (charmSkillColors as { colors?: Record<string, string> }).colors ?? {}
+const CHARM_COLOR_FALLBACK: string =
+  (charmSkillColors as { _fallback?: string })._fallback ?? 'Gold'
+
+/**
+ * Keyword fallback mirroring Rust `decoration_skill_icon` (MH2G abbreviations
+ * + skill families). Only reached when the curated JSON has no exact entry —
+ * covers P3rd/MHR abbreviated skill names. Keep in sync with seed.rs.
+ */
+function keywordCharmColor(name: string): string | null {
+  const s = name.toLowerCase()
+  if (/attack|fire|bomb/.test(s)) return 'Red'
+  if (/expert|stun|defense/.test(s)) return 'Green'
+  if (/evade|water|sleep/.test(s)) return 'Cyan'
+  if (/thunder|sprinter|paraly/.test(s)) return 'Yellow'
+  if (/recover|medicine|hunger/.test(s)) return 'Pink'
+  if (/element|dragon|friend/.test(s)) return 'Violet'
+  if (/charger|psychic|ko/.test(s)) return 'DarkPurple'
+  if (/guard|earplug|wind/.test(s)) return 'Gray'
+  if (/handicraft|antidote/.test(s)) return 'Lime'
+  return null
+}
+
+/**
+ * Charm icon color for a skill name. Single source of truth is
+ * src-tauri/data/charm_skill_colors.json (no duplicated tables); the keyword
+ * fallback covers abbreviated P3rd/MHR names. Unknown → Gold fallback.
+ */
+export function skillCharmColor(skillName: string | null | undefined): string {
+  if (!skillName) return CHARM_COLOR_FALLBACK
+  return CHARM_SKILL_COLORS[skillName] ?? keywordCharmColor(skillName) ?? CHARM_COLOR_FALLBACK
+}
+
+/** Static icon URL for a charm color name (must exist under static/icons/mhw/charms/). */
+export function charmIconUrl(color: string): string {
+  const slug = color.toLowerCase().replace(/ /g, '')
+  return `/icons/mhw/charms/charm-${slug}.png`
 }

@@ -195,6 +195,26 @@ pub fn get_hunter_charms(
 }
 
 #[tauri::command]
+pub fn get_hunter_charm_detail(
+    db: State<'_, Database>,
+    game_id: i32,
+    id: i32,
+) -> Result<Option<queries::HunterCharmView>, String> {
+    let conn = db.conn.lock().map_err(|e| e.to_string())?;
+    queries::get_hunter_charm_detail(&conn, game_id, id).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+pub fn get_charm_detail(
+    db: State<'_, Database>,
+    game_id: i32,
+    id: i32,
+) -> Result<Option<queries::CharmView>, String> {
+    let conn = db.conn.lock().map_err(|e| e.to_string())?;
+    queries::get_charm_detail(&conn, game_id, id).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
 pub fn get_comrade_weapons(
     db: State<'_, Database>,
     game_id: i32,

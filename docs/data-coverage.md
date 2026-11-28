@@ -142,7 +142,7 @@ Case-sensitive — `Small` and `small` are stored differently per game.
 | Field | Value |
 | --- | --- |
 | `schema_version` table | `1` |
-| `data_patches` rows | `36` |
+| `data_patches` rows | `37` |
 
 > **Note:** `src-tauri/src/db/seed.rs` declares `pub const DATA_VERSION: i32 = 1` while the live `schema_version` table holds a higher number. The `seed()` boot gate (`if current >= DATA_VERSION { return Ok(()) }`) is therefore permanently closed for upgraded installs — **all** post-v1 data lands through `apply_data_patches()` (tracked in `data_patches`), never through a version bump. See `AGENTS.md` Gotchas.
 
@@ -176,6 +176,7 @@ Case-sensitive — `Small` and `small` are stored differently per game.
 - `mhw_010_backfill`
 - `mhw_015_endemic`
 - `mhw_015_small_size`
+- `mhw_charm_icons`
 - `mhwilds_012_014_backfill`
 - `mhwilds_gather`
 - `mhwilds_partbreak`

@@ -2711,13 +2711,17 @@ pub struct HunterCharmView {
     pub skill1_level: Option<i32>,
     pub skill2_name: Option<String>,
     pub skill2_level: Option<i32>,
+    pub icon_name: Option<String>,
+    pub icon_color: Option<String>,
+    pub icon_url: Option<String>,
     pub materials: Vec<HunterCharmMaterialView>,
 }
 
 pub fn get_hunter_charms_by_game(conn: &Connection, game_id: i32) -> Result<Vec<HunterCharmView>> {
     let mut stmt = conn.prepare(
         "SELECT hc.id, hc.name, hc.charm_level, hc.rarity, hc.previous_id, p.name,
-                hc.skill1_name, hc.skill1_level, hc.skill2_name, hc.skill2_level
+                hc.skill1_name, hc.skill1_level, hc.skill2_name, hc.skill2_level,
+                hc.icon_name, hc.icon_color, hc.icon_url
          FROM hunter_charms hc
          LEFT JOIN hunter_charms p ON p.id = hc.previous_id AND p.game_id = hc.game_id
          WHERE hc.game_id = ?1
@@ -2736,6 +2740,9 @@ pub fn get_hunter_charms_by_game(conn: &Connection, game_id: i32) -> Result<Vec<
                 skill1_level: row.get(7)?,
                 skill2_name: row.get(8)?,
                 skill2_level: row.get(9)?,
+                icon_name: row.get(10)?,
+                icon_color: row.get(11)?,
+                icon_url: row.get(12)?,
                 materials: Vec::new(),
             })
         })?
@@ -2746,30 +2753,117 @@ pub fn get_hunter_charms_by_game(conn: &Connection, game_id: i32) -> Result<Vec<
         .collect();
     let mut out = Vec::with_capacity(charms.len());
     for mut c in charms {
-        let mut mstmt = conn.prepare(
-            "SELECT m.craft_kind, m.item_id, i.name, m.quantity
-             FROM hunter_charm_materials m
-             JOIN items i ON i.id = m.item_id
-             WHERE m.charm_id = ?1
-             ORDER BY m.craft_kind, m.item_id",
-        )?;
-        c.materials = mstmt
-            .query_map(params![c.id], |row| {
-                Ok(HunterCharmMaterialView {
-                    craft_kind: row.get(0)?,
-                    item_id: row.get(1)?,
-                    item_name: row.get(2)?,
-                    quantity: row.get(3)?,
-                })
-            })?
-            .filter_map(|r| {
-                r.map_err(|e| eprintln!("[queries] row decode skipped: {}", e))
-                    .ok()
-            })
-            .collect();
+        c.materials = hunter_charm_materials(conn, c.id)?;
         out.push(c);
     }
     Ok(out)
+}
+
+fn hunter_charm_materials(
+    conn: &Connection,
+    charm_id: i32,
+) -> Result<Vec<HunterCharmMaterialView>> {
+    let mut mstmt = conn.prepare(
+        "SELECT m.craft_kind, m.item_id, i.name, m.quantity
+         FROM hunter_charm_materials m
+         JOIN items i ON i.id = m.item_id
+         WHERE m.charm_id = ?1
+         ORDER BY m.craft_kind, m.item_id",
+    )?;
+    let out: Vec<HunterCharmMaterialView> = mstmt
+        .query_map(params![charm_id], |row| {
+            Ok(HunterCharmMaterialView {
+                craft_kind: row.get(0)?,
+                item_id: row.get(1)?,
+                item_name: row.get(2)?,
+                quantity: row.get(3)?,
+            })
+        })?
+        .filter_map(|r| {
+            r.map_err(|e| eprintln!("[queries] row decode skipped: {}", e))
+                .ok()
+        })
+        .collect();
+    Ok(out)
+}
+
+pub fn get_hunter_charm_detail(
+    conn: &Connection,
+    game_id: i32,
+    id: i32,
+) -> Result<Option<HunterCharmView>> {
+    let charm: Option<HunterCharmView> = conn
+        .query_row(
+            "SELECT hc.id, hc.name, hc.charm_level, hc.rarity, hc.previous_id, p.name,
+                    hc.skill1_name, hc.skill1_level, hc.skill2_name, hc.skill2_level,
+                    hc.icon_name, hc.icon_color, hc.icon_url
+             FROM hunter_charms hc
+             LEFT JOIN hunter_charms p ON p.id = hc.previous_id AND p.game_id = hc.game_id
+             WHERE hc.game_id = ?1 AND hc.id = ?2",
+            params![game_id, id],
+            |row| {
+                Ok(HunterCharmView {
+                    id: row.get(0)?,
+                    name: row.get(1)?,
+                    charm_level: row.get(2)?,
+                    rarity: row.get(3)?,
+                    previous_id: row.get(4)?,
+                    previous_name: row.get(5)?,
+                    skill1_name: row.get(6)?,
+                    skill1_level: row.get(7)?,
+                    skill2_name: row.get(8)?,
+                    skill2_level: row.get(9)?,
+                    icon_name: row.get(10)?,
+                    icon_color: row.get(11)?,
+                    icon_url: row.get(12)?,
+                    materials: Vec::new(),
+                })
+            },
+        )
+        .optional()?;
+    let Some(mut charm) = charm else {
+        return Ok(None);
+    };
+    charm.materials = hunter_charm_materials(conn, charm.id)?;
+    Ok(Some(charm))
+}
+
+pub fn get_charm_detail(conn: &Connection, game_id: i32, id: i32) -> Result<Option<CharmView>> {
+    let mut stmt = conn.prepare(
+        "SELECT c.id, c.charm_type, c.charm_table, c.slots, cs.skill_id, s.name, cs.points
+         FROM charms c
+         JOIN charm_skills cs ON cs.charm_id = c.id
+         JOIN skills s ON s.id = cs.skill_id
+         WHERE c.game_id = ?1 AND c.id = ?2
+         ORDER BY cs.points DESC",
+    )?;
+    let mut charm: Option<CharmView> = None;
+    for r in stmt.query_map(params![game_id, id], |row| {
+        Ok((
+            row.get::<_, i32>(0)?,
+            row.get::<_, String>(1)?,
+            row.get::<_, Option<i32>>(2)?,
+            row.get::<_, i32>(3)?,
+            row.get::<_, i32>(4)?,
+            row.get::<_, String>(5)?,
+            row.get::<_, i32>(6)?,
+        ))
+    })? {
+        let (cid, ctype, ctable, slots, sid, sname, pts) = r?;
+        let entry = charm.get_or_insert_with(|| CharmView {
+            id: cid,
+            charm_type: ctype.clone(),
+            charm_table: ctable,
+            slots,
+            skills: Vec::new(),
+        });
+        entry.skills.push(CharmSkillView {
+            skill_id: sid,
+            skill_name: sname,
+            points: pts,
+        });
+    }
+    Ok(charm)
 }
 
 pub fn get_skills_by_game(conn: &Connection, game_id: i32) -> Result<Vec<Skill>> {
@@ -4262,6 +4356,59 @@ mod tests {
         assert!(charms
             .iter()
             .any(|ch| !ch.materials.is_empty() && ch.previous_name.is_some()));
+        // Charm icons: every row carries the generated per-skill recolor
+        // (patch_mhw_charm_icons backfills warm boots; the seed INSERT covers
+        // fresh installs). URL shape + curated spot checks (incl. overrides).
+        assert!(charms.iter().all(|ch| ch
+            .icon_url
+            .as_deref()
+            .is_some_and(|u| u.starts_with("/icons/mhw/charms/charm-") && u.ends_with(".png"))));
+        assert!(charms.iter().all(|ch| ch.icon_color.is_some()));
+        let color_of = |name: &str| {
+            charms
+                .iter()
+                .find(|ch| ch.name == name)
+                .unwrap_or_else(|| panic!("missing charm {name}"))
+                .icon_color
+                .clone()
+                .unwrap()
+        };
+        assert_eq!(color_of("Attack Charm I"), "Red");
+        assert_eq!(color_of("Poison Charm I"), "Violet");
+        assert_eq!(color_of("Artillery Charm I"), "Orange");
+        assert_eq!(color_of("Defense Charm I"), "Yellow");
+        assert_eq!(color_of("Blessing Charm I"), "Blue");
+        assert_eq!(color_of("Windproof Charm I"), "White");
+        assert_eq!(color_of("Evasion Charm I"), "Cyan");
+        assert_eq!(color_of("Mushroom Charm I"), "Violet");
+        // Charm detail endpoints (backs charms/[id]; materials live there,
+        // not in the list).
+        let attack_id: i32 = charms
+            .iter()
+            .find(|ch| ch.name == "Attack Charm I")
+            .unwrap()
+            .id;
+        let attack = get_hunter_charm_detail(&c, 1, attack_id)
+            .unwrap()
+            .expect("Attack Charm I detail");
+        assert_eq!(attack.icon_color.as_deref(), Some("Red"));
+        assert!(!attack.materials.is_empty());
+        assert!(get_hunter_charm_detail(&c, 1, 1).unwrap().is_none());
+        let p3rd_id: i32 = c
+            .query_row("SELECT id FROM charms WHERE game_id = 4 LIMIT 1", [], |r| {
+                r.get(0)
+            })
+            .unwrap();
+        let generic = get_charm_detail(&c, 4, p3rd_id)
+            .unwrap()
+            .expect("P3rd charm detail");
+        assert!(!generic.skills.is_empty());
+        assert!(get_charm_detail(&c, 4, -1).unwrap().is_none());
+        // Name-stem overrides (unique game renders differing from skill color).
+        assert_eq!(color_of("Challenger Charm I"), "Blue");
+        assert_eq!(color_of("Guard Charm I"), "Orange");
+        assert_eq!(color_of("Surveyor's Charm"), "Green");
+        assert_eq!(color_of("Hunter's Life Charm"), "Yellow");
         // Quest roster: 517/521 with monsters (4 gathering quests correctly empty).
         assert_eq!(
             count("SELECT COUNT(*) FROM quests WHERE game_id = 1 AND main_monsters IS NOT NULL AND main_monsters != '[]'"),
@@ -4647,6 +4794,48 @@ mod tests {
             count("SELECT COUNT(*) FROM monsters WHERE game_id = 1 AND size = 'Small'"),
             23
         );
+    }
+
+    #[test]
+    fn mhw_charm_icons_backfill() {
+        // Per-skill hunter-charm icons: the seed INSERT carries them on fresh
+        // installs, `patch_mhw_charm_icons` backfills warm boots (WHERE
+        // icon_url IS NULL). Simulate a pre-icon install by nulling icons on
+        // two rows (one plain, one name-stem override), clearing the marker,
+        // and re-applying: the patch must heal both, then no-op.
+        let c = conn();
+        let color_of = |name: &str| -> Option<String> {
+            c.query_row(
+                "SELECT icon_color FROM hunter_charms WHERE name = ?1 AND game_id = 1",
+                [name],
+                |r| r.get(0),
+            )
+            .unwrap()
+        };
+        assert_eq!(color_of("Attack Charm I").as_deref(), Some("Red"));
+        assert_eq!(color_of("Challenger Charm I").as_deref(), Some("Blue"));
+        c.execute_batch(
+            "UPDATE hunter_charms SET icon_name = NULL, icon_color = NULL, icon_url = NULL
+              WHERE name IN ('Attack Charm I', 'Challenger Charm I') AND game_id = 1;
+             DELETE FROM data_patches WHERE name = 'mhw_charm_icons';",
+        )
+        .unwrap();
+        assert!(color_of("Attack Charm I").is_none());
+        crate::db::seed::apply_data_patches(&c)
+            .expect("apply_data_patches must heal charm icon drift");
+        assert_eq!(color_of("Attack Charm I").as_deref(), Some("Red"));
+        assert_eq!(color_of("Challenger Charm I").as_deref(), Some("Blue"));
+        let url: String = c
+            .query_row(
+                "SELECT icon_url FROM hunter_charms WHERE name = 'Poison Charm I' AND game_id = 1",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(url, "/icons/mhw/charms/charm-violet.png");
+        // Re-running is a no-op (patch marker present).
+        crate::db::seed::apply_data_patches(&c).expect("second run must be a no-op");
+        assert_eq!(color_of("Attack Charm I").as_deref(), Some("Red"));
     }
 
     #[test]

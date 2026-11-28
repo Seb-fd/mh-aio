@@ -198,7 +198,7 @@
               style="--i: {i};"
             >
               <Card variant="themed" class="p-4 cursor-pointer">
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-3 pr-10">
                   <div
                     class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border border-[var(--theme-border-strong)] bg-[var(--theme-bg-elevated)]"
                     aria-hidden="true"

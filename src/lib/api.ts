@@ -91,6 +91,9 @@ export interface HunterCharmView {
   skill1_level: number | null
   skill2_name: string | null
   skill2_level: number | null
+  icon_name: string | null
+  icon_color: string | null
+  icon_url: string | null
   materials: HunterCharmMaterialView[]
 }
 
@@ -868,6 +871,10 @@ export const api = {
       minPoints: minPoints ?? null,
     }),
   getHunterCharms: (gameId: number) => invoke<HunterCharmView[]>('get_hunter_charms', { gameId }),
+  getHunterCharmDetail: (gameId: number, id: number) =>
+    invoke<HunterCharmView | null>('get_hunter_charm_detail', { gameId, id }),
+  getCharmDetail: (gameId: number, id: number) =>
+    invoke<CharmView | null>('get_charm_detail', { gameId, id }),
   getComradeWeapons: (gameId: number) => invoke<ComradeWeapon[]>('get_comrade_weapons', { gameId }),
   getComradeArmor: (gameId: number) => invoke<ComradeArmor[]>('get_comrade_armor', { gameId }),
   getComradeSkills: (gameId: number) => invoke<ComradeSkill[]>('get_comrade_skills', { gameId }),

@@ -5,13 +5,13 @@
   import { selectedGame } from '#lib/stores/game'
   import { normKey } from '#lib/utils/norm'
   import FilterChip from '#lib/components/ui/filter-chip.svelte'
-  import Button from '#lib/components/ui/button.svelte'
   import Skeleton from '#lib/components/ui/skeleton.svelte'
   import EmptyState from '#lib/components/ui/empty-state.svelte'
   import SearchField from '#lib/components/ui/search-field.svelte'
   import { Lightbulb } from '@lucide/svelte'
   import { toolbarTarget } from '#lib/stores/toolbar'
   import { toolbarPortal } from '#lib/actions/toolbar-portal'
+  import { infiniteScroll } from '#lib/actions/infinite-scroll'
   import { captureScrollY, restoreScrollY } from '#lib/utils/scroll-restore'
   import { createQuery } from '@tanstack/svelte-query'
   import { dbCache, dbRetry, dbRetryDelay, dbErrorText } from '#lib/query'
@@ -288,14 +288,11 @@
           <p class="text-xs text-gray-400" role="status">
             Showing {visible.length} of {filtered.length}
           </p>
-          <Button
-            variant="themedPrimary"
-            size="lg"
-            class="rounded-full px-6"
-            onclick={() => (visibleCount += PAGE_SIZE)}
-          >
-            Show more
-          </Button>
+          <div
+            use:infiniteScroll={() => (visibleCount += PAGE_SIZE)}
+            class="h-4"
+            aria-hidden="true"
+          ></div>
         </div>
       {/if}
     {/if}

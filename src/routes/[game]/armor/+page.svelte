@@ -6,7 +6,6 @@
   import { normKey } from '#lib/utils/norm'
   import { rankTone } from '#lib/utils/mh'
   import Card from '#lib/components/ui/card.svelte'
-  import Button from '#lib/components/ui/button.svelte'
   import Badge from '#lib/components/ui/badge.svelte'
   import FilterChip from '#lib/components/ui/filter-chip.svelte'
   import Skeleton from '#lib/components/ui/skeleton.svelte'
@@ -18,6 +17,7 @@
   import { Star } from '@lucide/svelte'
   import { toolbarTarget } from '#lib/stores/toolbar'
   import { toolbarPortal } from '#lib/actions/toolbar-portal'
+  import { infiniteScroll } from '#lib/actions/infinite-scroll'
   import { captureScrollY, restoreScrollY } from '#lib/utils/scroll-restore'
   import type { Snapshot } from './$types.js'
   import { createQuery } from '@tanstack/svelte-query'
@@ -439,7 +439,7 @@
                 class="text-left rounded-lg min-h-[44px] w-full focus-visible:outline-none focus-visible:ring-2"
               >
                 <Card variant="themed" class="p-4">
-                  <div class="flex items-start justify-between gap-2 mb-2">
+                  <div class="flex items-start justify-between gap-2 pr-10 mb-2">
                     <h3 class="font-semibold text-gray-100 truncate">{set.name}</h3>
                     <Badge tone={rankTone(set.rank)}>
                       {set.rank ?? 'Low'} · {set.piece_count} pcs
@@ -489,14 +489,11 @@
             <p class="text-xs text-gray-400" role="status">
               Showing {visibleSets.length} of {filteredSets.length}
             </p>
-            <Button
-              variant="themedPrimary"
-              size="lg"
-              class="rounded-full px-6"
-              onclick={() => (visibleCount += PAGE_SIZE)}
-            >
-              Show more
-            </Button>
+            <div
+              use:infiniteScroll={() => (visibleCount += PAGE_SIZE)}
+              class="h-4"
+              aria-hidden="true"
+            ></div>
           </div>
         {/if}
       {/if}
@@ -518,7 +515,7 @@
                 class="text-left rounded-lg min-h-[44px] w-full focus-visible:outline-none focus-visible:ring-2"
               >
                 <Card variant="themed" class="p-4 cursor-pointer">
-                  <div class="flex items-center gap-2 mb-2">
+                  <div class="flex items-center gap-2 pr-10 mb-2">
                     <ItemIcon
                       iconUrl={piece.icon_url}
                       iconName={piece.icon_name}
@@ -589,14 +586,11 @@
             <p class="text-xs text-gray-400" role="status">
               Showing {visiblePieces.length} of {filtered.length}
             </p>
-            <Button
-              variant="themedPrimary"
-              size="lg"
-              class="rounded-full px-6"
-              onclick={() => (visibleCount += PAGE_SIZE)}
-            >
-              Show more
-            </Button>
+            <div
+              use:infiniteScroll={() => (visibleCount += PAGE_SIZE)}
+              class="h-4"
+              aria-hidden="true"
+            ></div>
           </div>
         {/if}
       {/if}

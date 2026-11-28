@@ -433,7 +433,7 @@
           style="--i: {i};"
         >
           <Card variant="themed" class="p-3 cursor-pointer">
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-3 pr-10">
               <ItemIcon
                 iconUrl={quest.icon_url}
                 iconName={quest.icon_name}

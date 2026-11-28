@@ -4,13 +4,13 @@
   import { selectedGame } from '#lib/stores/game'
   import { api, type Weapon } from '#lib/api'
   import ItemIcon from '#lib/components/item-icon.svelte'
-  import Button from '#lib/components/ui/button.svelte'
   import Skeleton from '#lib/components/ui/skeleton.svelte'
   import EmptyState from '#lib/components/ui/empty-state.svelte'
   import FavoriteButton from '#lib/components/favorite-button.svelte'
   import { favorites } from '#lib/stores/favorites'
   import { toolbarTarget } from '#lib/stores/toolbar'
   import { toolbarPortal } from '#lib/actions/toolbar-portal'
+  import { infiniteScroll } from '#lib/actions/infinite-scroll'
   import { captureScrollY, restoreScrollY } from '#lib/utils/scroll-restore'
   import type { Snapshot } from './$types.js'
 
@@ -392,14 +392,11 @@
               <p class="text-xs text-gray-400" role="status">
                 Showing {limited.length} of {group.trees.length} trees
               </p>
-              <Button
-                variant="themedPrimary"
-                size="lg"
-                class="rounded-full px-6"
-                onclick={() => (rootLimit += ROOT_PAGE)}
-              >
-                Show more trees
-              </Button>
+              <div
+                use:infiniteScroll={() => (rootLimit += ROOT_PAGE)}
+                class="h-4"
+                aria-hidden="true"
+              ></div>
             </div>
           {/if}
         </section>

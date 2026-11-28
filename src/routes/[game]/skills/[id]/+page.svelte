@@ -4,9 +4,9 @@
   import { goto } from '$app/navigation'
   import { api, type SkillDetail } from '#lib/api'
   import DetailHeader from '#lib/components/detail-header.svelte'
-  import Button from '#lib/components/ui/button.svelte'
   import Skeleton from '#lib/components/ui/skeleton.svelte'
   import EmptyState from '#lib/components/ui/empty-state.svelte'
+  import { infiniteScroll } from '#lib/actions/infinite-scroll'
 
   const id = $derived(Number(page.params.id))
   const game = $derived(page.params.game)
@@ -369,14 +369,11 @@
           </div>
         </div>
         {#if skill.armors.length > armorLimit}
-          <Button
-            variant="themed"
-            size="lg"
-            class="mt-3 w-full rounded-lg"
-            onclick={() => (armorLimit += LIST_PAGE)}
-          >
-            Show more ({skill.armors.length - armorLimit} remaining)
-          </Button>
+          <div
+            use:infiniteScroll={() => (armorLimit += LIST_PAGE)}
+            class="mt-3 h-4"
+            aria-hidden="true"
+          ></div>
         {:else}
           <p class="text-[11px] text-gray-400 mt-2" role="status">
             Showing all {skill.armors.length} pieces that provide points for {skill.name}.
@@ -423,14 +420,11 @@
           </div>
         </div>
         {#if skill.weapons.length > weaponLimit}
-          <Button
-            variant="themed"
-            size="lg"
-            class="mt-3 w-full rounded-lg"
-            onclick={() => (weaponLimit += LIST_PAGE)}
-          >
-            Show more ({skill.weapons.length - weaponLimit} remaining)
-          </Button>
+          <div
+            use:infiniteScroll={() => (weaponLimit += LIST_PAGE)}
+            class="mt-3 h-4"
+            aria-hidden="true"
+          ></div>
         {/if}
       {/if}
     </section>

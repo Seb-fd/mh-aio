@@ -152,7 +152,7 @@
               class="text-left rounded-lg min-h-[44px] w-full focus-visible:outline-none focus-visible:ring-2"
             >
               <Card variant="themed" class="p-4 cursor-pointer">
-                <div class="flex items-start justify-between gap-2 mb-1">
+                <div class="flex items-start justify-between gap-2 pr-10 mb-1">
                   <h3 class="font-semibold text-gray-100">{skill.name}</h3>
                   {#if skill.max_level}
                     <Badge tone="neutral">Lv 1-{skill.max_level}</Badge>
