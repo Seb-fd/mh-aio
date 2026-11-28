@@ -39,19 +39,19 @@ Every row count quoted in `README.md`, `STATUS.md`, `roadmap.md`, `AGENTS.md`, `
 
 | Table | mhw | mhr | mhwilds | mhp3rd | mh2g | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `quest_rewards` | 4176 | 7277 | 0 | 1862 | 1273 | 14588 |
+| `quest_rewards` | 4176 | 7277 | 1341 | 1862 | 1273 | 15929 |
 | `monster_drops` | 5826 | 6532 | 1677 | 1957 | 3379 | 19371 |
 | `monster_weaknesses` | 788 | 624 | 324 | 213 | 420 | 2369 |
 | `monster_ailments` | 721 | 1120 | 330 | 120 | 214 | 2505 |
 | `monster_tools` | 465 | 270 | 136 | 240 | 354 | 1465 |
-| `monster_part_break` | 0 | 468 | 0 | 0 | 0 | 468 |
+| `monster_part_break` | 0 | 468 | 324 | 0 | 0 | 792 |
 | `monster_equipment` | 20224 | 21920 | 3772 | 4458 | 9019 | 59393 |
 | `weapon_materials` | 9719 | 12303 | 3615 | 2374 | 5137 | 33148 |
 | `weapon_craft` | 10056 | 13490 | 3803 | 3829 | 6059 | 37237 |
 | `weapon_coatings` | 1428 | 0 | 0 | 0 | 0 | 1428 |
 | `armor_materials` | 5887 | 6040 | 2314 | 4130 | 8022 | 26393 |
 | `skill_levels` | 419 | 459 | 442 | 211 | 214 | 1745 |
-| `item_sources` | 6821 | 7198 | 1537 | 3856 | 15682 | 35094 |
+| `item_sources` | 6821 | 7198 | 1638 | 3856 | 15682 | 35195 |
 | `item_combine` | 186 | 178 | 120 | 263 | 432 | 1179 |
 | `decoration_materials` | 0 | 801 | 0 | 514 | 597 | 1912 |
 | `charm_skills` | 0 | 23249 | 76 | 93873 | 0 | 117198 |
@@ -99,7 +99,7 @@ Case-sensitive — `Small` and `small` are stored differently per game.
 | --- | --- |
 | mhw | `Material` = 1082, `Consumable` = 129, `Misc` = 106, `Ammo` = 41, `Hidden` = 1 |
 | mhr | `Material` = 1497, `Consumable` = 80, `Ammo` = 65, `Decoration` = 26 |
-| mhwilds | `Material` = 773 |
+| mhwilds | `Material` = 629, `Consumable` = 97, `Ammo` = 27, `Misc` = 20 |
 | mhp3rd | `Material` = 943, `Consumable` = 55, `Ammo` = 46 |
 | mh2g | `Material` = 1037, `Consumable` = 128, `Ammo` = 79 |
 
@@ -142,7 +142,7 @@ Case-sensitive — `Small` and `small` are stored differently per game.
 | Field | Value |
 | --- | --- |
 | `schema_version` table | `1` |
-| `data_patches` rows | `31` |
+| `data_patches` rows | `36` |
 
 > **Note:** `src-tauri/src/db/seed.rs` declares `pub const DATA_VERSION: i32 = 1` while the live `schema_version` table holds a higher number. The `seed()` boot gate (`if current >= DATA_VERSION { return Ok(()) }`) is therefore permanently closed for upgraded installs — **all** post-v1 data lands through `apply_data_patches()` (tracked in `data_patches`), never through a version bump. See `AGENTS.md` Gotchas.
 
@@ -166,15 +166,20 @@ Case-sensitive — `Small` and `small` are stored differently per game.
 - `mhp3rd_drops_sync`
 - `mhp3rd_gear_fix`
 - `mhp3rd_items_fix`
+- `mhp3rd_phase4_descriptions`
 - `mhp3rd_quests_keys`
 - `mhp3rd_roundout`
 - `mhp3rd_weaknesses_rewrite`
 - `mhr_011_backfill`
 - `mhr_buddy_prefix`
+- `mhr_phase2_descriptions`
 - `mhw_010_backfill`
 - `mhw_015_endemic`
 - `mhw_015_small_size`
 - `mhwilds_012_014_backfill`
+- `mhwilds_gather`
+- `mhwilds_partbreak`
+- `mhwilds_phase1_topup`
 - `monster_thumbs_rise_wilds`
 - `quest_category_backfill`
 - `quest_icons_mhr`

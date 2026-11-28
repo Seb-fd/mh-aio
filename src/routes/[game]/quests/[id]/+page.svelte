@@ -1,15 +1,15 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import ErrorState from '$lib/components/ui/error-state.svelte'
+  import ErrorState from '#lib/components/ui/error-state.svelte'
   import { goto } from '$app/navigation'
-  import { selectedGame } from '$lib/stores/game'
-  import { api, type QuestDetail } from '$lib/api'
-  import DetailHeader from '$lib/components/detail-header.svelte'
-  import ItemIcon from '$lib/components/item-icon.svelte'
-  import Skeleton from '$lib/components/ui/skeleton.svelte'
-  import EmptyState from '$lib/components/ui/empty-state.svelte'
+  import { selectedGame } from '#lib/stores/game'
+  import { api, type QuestDetail } from '#lib/api'
+  import DetailHeader from '#lib/components/detail-header.svelte'
+  import ItemIcon from '#lib/components/item-icon.svelte'
+  import Skeleton from '#lib/components/ui/skeleton.svelte'
+  import EmptyState from '#lib/components/ui/empty-state.svelte'
   import { Swords, Package } from '@lucide/svelte'
-  import { fallbackLabel } from '$lib/utils/mh'
+  import { fallbackLabel } from '#lib/utils/mh'
 
   const id = $derived(Number(page.params.id))
   let quest = $state<QuestDetail | null>(null)

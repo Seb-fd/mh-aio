@@ -1,10 +1,10 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
-  import { selectedGame } from '$lib/stores/game'
-  import type { ItemSource } from '$lib/api'
+  import { selectedGame } from '#lib/stores/game'
+  import type { ItemSource } from '#lib/api'
   import type { Component } from 'svelte'
   import Badge from './ui/badge.svelte'
-  import { rankTone } from '$lib/utils/mh'
+  import { rankTone } from '#lib/utils/mh'
   import {
     Swords,
     Lock,

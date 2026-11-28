@@ -1,17 +1,17 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
-  import ErrorState from '$lib/components/ui/error-state.svelte'
-  import { selectedGame } from '$lib/stores/game'
-  import { api, type Weapon } from '$lib/api'
-  import ItemIcon from '$lib/components/item-icon.svelte'
-  import Button from '$lib/components/ui/button.svelte'
-  import Skeleton from '$lib/components/ui/skeleton.svelte'
-  import EmptyState from '$lib/components/ui/empty-state.svelte'
-  import FavoriteButton from '$lib/components/favorite-button.svelte'
-  import { favorites } from '$lib/stores/favorites'
-  import { toolbarTarget } from '$lib/stores/toolbar'
-  import { toolbarPortal } from '$lib/actions/toolbar-portal'
-  import { captureScrollY, restoreScrollY } from '$lib/utils/scroll-restore'
+  import ErrorState from '#lib/components/ui/error-state.svelte'
+  import { selectedGame } from '#lib/stores/game'
+  import { api, type Weapon } from '#lib/api'
+  import ItemIcon from '#lib/components/item-icon.svelte'
+  import Button from '#lib/components/ui/button.svelte'
+  import Skeleton from '#lib/components/ui/skeleton.svelte'
+  import EmptyState from '#lib/components/ui/empty-state.svelte'
+  import FavoriteButton from '#lib/components/favorite-button.svelte'
+  import { favorites } from '#lib/stores/favorites'
+  import { toolbarTarget } from '#lib/stores/toolbar'
+  import { toolbarPortal } from '#lib/actions/toolbar-portal'
+  import { captureScrollY, restoreScrollY } from '#lib/utils/scroll-restore'
   import type { Snapshot } from './$types.js'
 
   interface WeaponsSnapshot {
@@ -57,11 +57,11 @@
     sharpnessValues,
     SHARP_COLORS_ARR as SHARP_COLORS,
     buildWeaponForest,
-  } from '$lib/utils/mh'
+  } from '#lib/utils/mh'
   import { ChevronRight, Hammer, Star } from '@lucide/svelte'
   import { tick } from 'svelte'
   import { createQuery } from '@tanstack/svelte-query'
-  import { dbCache, dbRetry, dbRetryDelay, dbErrorText } from '$lib/query'
+  import { dbCache, dbRetry, dbRetryDelay, dbErrorText } from '#lib/query'
 
   const game = $derived($selectedGame)
   const dbId = $derived(game?.dbId)
@@ -269,7 +269,7 @@
     goto(`/${game.id}/weapons/${id}`)
   }
 
-  // Helpers now from $lib/utils/mh (DRY)
+  // Helpers now from #lib/utils/mh (DRY)
   const sharpnessSegments = sharpnessValues
 </script>
 

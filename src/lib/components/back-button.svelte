@@ -1,6 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
-  import { selectedGame } from '$lib/stores/game'
+  import { selectedGame } from '#lib/stores/game'
 
   let { fallbackHref }: { fallbackHref?: string } = $props()
 

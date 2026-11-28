@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { selectedGame } from '$lib/stores/game'
-  import { favorites } from '$lib/stores/favorites'
-  import type { FavoriteKind } from '$lib/api'
+  import { selectedGame } from '#lib/stores/game'
+  import { favorites } from '#lib/stores/favorites'
+  import type { FavoriteKind } from '#lib/api'
   import { Star } from '@lucide/svelte'
 
   interface Props {

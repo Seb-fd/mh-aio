@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn } from '$lib/utils/index.js'
+  import { cn } from '#lib/utils/index.js'
 
   let { class: className = '', lines = 3 }: { class?: string; lines?: number } = $props()
 </script>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
-  import { GAMES, selectedGame, type Game } from '$lib/stores/game'
-  import Card from '$lib/components/ui/card.svelte'
+  import { GAMES, selectedGame, type Game } from '#lib/stores/game'
+  import Card from '#lib/components/ui/card.svelte'
   import { Swords, ChevronRight } from '@lucide/svelte'
 
   function selectGame(game: Game) {

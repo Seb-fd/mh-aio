@@ -1,9 +1,9 @@
 <script lang="ts">
   import { page } from '$app/state'
   import { goto } from '$app/navigation'
-  import { selectedGame } from '$lib/stores/game'
-  import { prefetchSection } from '$lib/prefetch'
-  import ItemIcon from '$lib/components/item-icon.svelte'
+  import { selectedGame } from '#lib/stores/game'
+  import { prefetchSection } from '#lib/prefetch'
+  import ItemIcon from '#lib/components/item-icon.svelte'
 
   let { onclose }: { onclose?: () => void } = $props()
 
@@ -110,7 +110,7 @@
     {
       href: '/endemic',
       label: 'Endemic Life',
-      iconUrl: '/icons/mhw/monsters/Chatacabra.png',
+      iconUrl: '/icons/mhwilds/monsters/chatacabra.png',
       iconName: 'Chatacabra',
       iconColor: 'Green',
       gameOnly: ['mhw', 'mhwilds'],

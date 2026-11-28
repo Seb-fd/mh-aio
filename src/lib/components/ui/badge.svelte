@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import { tv, type VariantProps } from 'tailwind-variants'
-  import { cn } from '$lib/utils/index.js'
+  import { cn } from '#lib/utils/index.js'
 
   const badgeTv = tv({
     base: 'inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide whitespace-nowrap',

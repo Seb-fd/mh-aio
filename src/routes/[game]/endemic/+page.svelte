@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { selectedGame } from '$lib/stores/game'
-  import { api, type EndemicLife } from '$lib/api'
-  import Card from '$lib/components/ui/card.svelte'
-  import Badge from '$lib/components/ui/badge.svelte'
-  import FilterChip from '$lib/components/ui/filter-chip.svelte'
-  import Skeleton from '$lib/components/ui/skeleton.svelte'
-  import EmptyState from '$lib/components/ui/empty-state.svelte'
-  import SearchField from '$lib/components/ui/search-field.svelte'
-  import { normKey } from '$lib/utils/norm'
+  import { selectedGame } from '#lib/stores/game'
+  import { api, type EndemicLife } from '#lib/api'
+  import Card from '#lib/components/ui/card.svelte'
+  import Badge from '#lib/components/ui/badge.svelte'
+  import FilterChip from '#lib/components/ui/filter-chip.svelte'
+  import Skeleton from '#lib/components/ui/skeleton.svelte'
+  import EmptyState from '#lib/components/ui/empty-state.svelte'
+  import SearchField from '#lib/components/ui/search-field.svelte'
+  import { normKey } from '#lib/utils/norm'
   import { createQuery } from '@tanstack/svelte-query'
-  import { dbCache, dbRetry, dbRetryDelay } from '$lib/query'
+  import { dbCache, dbRetry, dbRetryDelay } from '#lib/query'
 
   // Sidebar gameOnly ['mhw','mhwilds'] is intentional: only these games seed endemic_life.
   const game = $derived($selectedGame)

@@ -1,0 +1,1012 @@
+[
+ {
+  "item_id": 30006,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30006,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30006,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30006,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30006,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30024,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30024,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30024,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30024,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30024,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30025,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30025,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30025,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30025,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30025,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30026,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30026,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30026,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30026,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30026,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30061,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30061,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30061,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30061,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30062,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30062,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30062,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30068,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30068,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30068,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30069,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30069,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30069,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30070,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30070,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30070,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30091,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30091,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30091,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30091,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30091,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30098,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30098,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30098,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30098,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30098,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30099,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30099,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30099,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30099,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30100,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30100,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30100,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30101,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30101,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30101,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30102,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30102,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30102,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30102,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30103,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30103,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30103,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30103,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30104,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30104,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30104,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30104,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30110,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30110,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30111,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30111,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30112,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30112,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30112,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30112,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30113,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30113,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30113,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30113,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30113,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30114,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30114,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30115,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30115,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30115,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30116,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30116,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Ruins of Wyveria",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30116,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30116,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30257,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30257,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30257,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30257,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Windward Plains",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30258,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30258,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30438,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30439,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30585,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Iceshard Cliffs",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30585,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Oilwell Basin",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ },
+ {
+  "item_id": 30585,
+  "source_type": "gather",
+  "source_id": null,
+  "location": "Scarlet Forest",
+  "quantity_min": 1,
+  "quantity_max": 1,
+  "probability": null,
+  "conditions": null
+ }
+]

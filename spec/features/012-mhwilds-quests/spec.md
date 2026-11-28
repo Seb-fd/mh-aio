@@ -39,6 +39,7 @@
 ## Data contracts
 
 - File: `src-tauri/data/mhwilds_quests.json` (`id, name, category, rank, difficulty, location, objective, monster_id, possible_rewards_text, possible_reward_item_ids`; the id list is unused — no `quest_rewards` rows are written).
+  > **Note (017):** spec `017-mhwilds-phase1` later linked Fextra reward _text_ into 1341 `quest_rewards` rows (NULL rates, condition `'reward text'`); the id list remains unused.
 - Table: existing `quests` only; no new tables, no migration.
 - Seed idempotency: `INSERT OR IGNORE` on PK + `(game_id, id)` UNIQUE guard; patch recorded as `mhwilds_012_014_backfill` in `data_patches`.
 - Ordering: Fextra list order; no canonical retail order published for Wilds quests.

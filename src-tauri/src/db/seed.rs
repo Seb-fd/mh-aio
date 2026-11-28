@@ -134,6 +134,7 @@ pub fn seed(conn: &Connection) -> Result<()> {
     seed_mhwilds_item_combine(conn)?;
     seed_mhwilds_monster_drops(conn)?;
     seed_mhwilds_item_sources_from_drops(conn)?;
+    seed_mhwilds_gather_item_sources(conn)?;
     seed_mhwilds_skills(conn)?;
     seed_mhwilds_skill_levels(conn)?;
     seed_mhwilds_decorations(conn)?;
@@ -147,6 +148,8 @@ pub fn seed(conn: &Connection) -> Result<()> {
     seed_mhwilds_armor_skill_points(conn)?;
     seed_mhwilds_weapon_skill_points(conn)?;
     seed_mhwilds_quests(conn)?;
+    // Phase 1: Fextra reward-text links (NULL qty/prob, honest unknown).
+    seed_mhwilds_quest_rewards(conn)?;
     // 013-mhwilds-charms: Wilds talismans as generator rows in `charms`.
     seed_mhwilds_charms(conn)?;
     // 014-mhwilds-small-monsters: 34 Wilds small monsters.
@@ -156,6 +159,7 @@ pub fn seed(conn: &Connection) -> Result<()> {
     seed_mhwilds_monster_equipment(conn)?;
     seed_mhwilds_monster_ailments(conn)?;
     seed_mhwilds_monster_tools(conn)?;
+    seed_mhwilds_monster_partbreak(conn)?;
     // MH Rise (game_id 2) — Phase A bulk (Badge87 + CrimsonNynja, base Rise;
     // Sunbreak delta via Kiranico scrape in Phase B). No weaknesses/drops
     // (numeric) upstream yet — Phase B brings hitzones + rewards.
@@ -276,7 +280,49 @@ pub fn apply_data_patches(conn: &Connection) -> Result<()> {
         "patch_quest_category_backfill",
         patch_quest_category_backfill,
     )?;
+    run(conn, "patch_mhwilds_phase1", patch_mhwilds_phase1)?;
+    run(conn, "patch_mhr_phase2", patch_mhr_phase2)?;
+    run(conn, "patch_mhp3rd_phase4", patch_mhp3rd_phase4)?;
+    run(conn, "patch_mhwilds_partbreak", patch_mhwilds_partbreak)?;
+    run(conn, "patch_mhwilds_gather", patch_mhwilds_gather)?;
     Ok(())
+}
+
+// R1: Wilds part-break HP from wilds.mhdb.io parts[].health
+// (scripts/probe: wilds.mhdb.io/en/monsters/{id}). Fresh installs get rows
+// from seed_mhwilds_monster_partbreak; warm boots converge here.
+fn patch_mhwilds_partbreak(conn: &Connection) -> Result<()> {
+    const NAME: &str = "mhwilds_partbreak";
+    if patch_applied(conn, NAME)? {
+        return Ok(());
+    }
+    let have: i64 = conn
+        .query_row("SELECT COUNT(*) FROM monsters WHERE game_id = 3", [], |r| {
+            r.get(0)
+        })
+        .unwrap_or(0);
+    if have > 0 {
+        seed_mhwilds_monster_partbreak(conn)?;
+    }
+    record_patch(conn, NAME)
+}
+
+// R2: Wilds gather locations from Fextra item pages. Fresh installs get rows
+// from seed_mhwilds_gather_item_sources; warm boots converge here.
+fn patch_mhwilds_gather(conn: &Connection) -> Result<()> {
+    const NAME: &str = "mhwilds_gather";
+    if patch_applied(conn, NAME)? {
+        return Ok(());
+    }
+    let have: i64 = conn
+        .query_row("SELECT COUNT(*) FROM monsters WHERE game_id = 3", [], |r| {
+            r.get(0)
+        })
+        .unwrap_or(0);
+    if have > 0 {
+        seed_mhwilds_gather_item_sources(conn)?;
+    }
+    record_patch(conn, NAME)
 }
 
 // 012-014: Wilds quest + charm + small monster + endemic backfill for
@@ -528,6 +574,91 @@ fn patch_quest_category_backfill(conn: &Connection) -> Result<()> {
              WHERE game_id = 2 AND (category IS NULL OR category = '' OR category = '?')
              AND hub IS NULL",
             [],
+        )?;
+    }
+    record_patch(conn, NAME)
+}
+
+// Phase 1 (Wilds top-ups): item taxonomy + quest rewards from Fextra text.
+//
+// - Taxonomy: `mhwilds_item_taxonomy.json` (scripts/curate_mhwilds_taxonomy.py,
+//   MHW-verbatim categories) applied as a guarded UPDATE — INSERT OR IGNORE
+//   never corrects the 'Material' placeholder the item seed writes, same
+//   pattern as patch_mhw_015_small_size. Runs for upgraded installs here
+//   and for fresh installs via apply_mhwilds_taxonomy() in seed() below.
+// - Quest rewards: `mhwilds_quest_rewards.json`
+//   (scripts/parse_mhwilds_quest_rewards.py, greedy longest-match on
+//   possible_rewards_text). quantity/probability stay NULL (honest unknown),
+//   condition is 'reward text'. INSERT OR IGNORE with id 960001+.
+fn patch_mhwilds_phase1(conn: &Connection) -> Result<()> {
+    const NAME: &str = "mhwilds_phase1_topup";
+    if patch_applied(conn, NAME)? {
+        return Ok(());
+    }
+    let have_items: i64 = conn
+        .query_row("SELECT COUNT(*) FROM items WHERE game_id = 3", [], |r| {
+            r.get(0)
+        })
+        .unwrap_or(0);
+    if have_items > 0 {
+        apply_mhwilds_taxonomy(conn)?;
+    }
+    let have_quests: i64 = conn
+        .query_row("SELECT COUNT(*) FROM quests WHERE game_id = 3", [], |r| {
+            r.get(0)
+        })
+        .unwrap_or(0);
+    if have_quests > 0 {
+        seed_mhwilds_quest_rewards(conn)?;
+    }
+    record_patch(conn, NAME)
+}
+
+// Phase 2 (MHR gap closure): stat-generated weapon + armor descriptions
+// (scripts/generate_mhr_descriptions.py, MHW 010 template minus MHW-only
+// fields — Kiranico has no Rise gear flavor text). Fresh installs get them
+// from the seed INSERTs; upgraded installs converge here via the COALESCE
+// backfills inside seed_mhr_weapons / seed_mhr_armor (same pattern as the
+// Game8 tree rebuild and the MHW 010 pass).
+fn patch_mhr_phase2(conn: &Connection) -> Result<()> {
+    const NAME: &str = "mhr_phase2_descriptions";
+    if patch_applied(conn, NAME)? {
+        return Ok(());
+    }
+    let have: i64 = conn
+        .query_row("SELECT COUNT(*) FROM weapons WHERE game_id = 2", [], |r| {
+            r.get(0)
+        })
+        .unwrap_or(0);
+    if have > 0 {
+        seed_mhr_weapons(conn)?;
+        seed_mhr_armor(conn)?;
+    }
+    record_patch(conn, NAME)
+}
+
+// Phase 4 (MHP3rd gap closure): stat-generated armor descriptions
+// (scripts/generate_mhp3rd_descriptions.py, MHW 010 template — no P3rd
+// armor flavor text exists upstream). Fresh installs get them from the
+// seed INSERT; upgraded installs converge here via COALESCE backfill
+// (same shape as patch_mhw_015_small_size, driven off the committed JSON).
+fn patch_mhp3rd_phase4(conn: &Connection) -> Result<()> {
+    const NAME: &str = "mhp3rd_phase4_descriptions";
+    if patch_applied(conn, NAME)? {
+        return Ok(());
+    }
+    #[derive(Deserialize)]
+    struct P3rdArmorDescJson {
+        id: i32,
+        description: Option<String>,
+    }
+    let json_data = include_str!("../../data/mhp3rd_armor.json");
+    let armors: Vec<P3rdArmorDescJson> = serde_json::from_str(json_data)
+        .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
+    for a in &armors {
+        conn.execute(
+            "UPDATE armor SET description = COALESCE(NULLIF(description, ''), ?1) WHERE id = ?2 AND game_id = 4 AND COALESCE(description, '') != COALESCE(?1, '')",
+            rusqlite::params![a.description, a.id],
         )?;
     }
     record_patch(conn, NAME)
@@ -5824,6 +5955,31 @@ fn seed_mhwilds_items(conn: &Connection) -> Result<()> {
         )?;
     }
     // Existing installs are covered by the item_icons_mhwilds data patch.
+    apply_mhwilds_taxonomy(conn)?;
+    Ok(())
+}
+
+// Phase 1 taxonomy overlay (scripts/curate_mhwilds_taxonomy.py): MHW-verbatim
+// (category, subcategory) for exact/EZ name matches + MHW-suffix heuristics
+// (Ammo, Coating/Bottle, Trap, Meat...). Guarded UPDATE so re-runs converge
+// without touching user data; safe on fresh installs (runs right after the
+// item seed) and upgraded installs (via patch_mhwilds_phase1).
+fn apply_mhwilds_taxonomy(conn: &Connection) -> Result<()> {
+    #[derive(Deserialize)]
+    struct WildsTaxonomy {
+        id: i32,
+        category: String,
+        subcategory: Option<String>,
+    }
+    let json_data = include_str!("../../data/mhwilds_item_taxonomy.json");
+    let rows: Vec<WildsTaxonomy> = serde_json::from_str(json_data)
+        .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
+    for r in &rows {
+        conn.execute(
+            "UPDATE items SET category = ?1, subcategory = ?2 WHERE id = ?3 AND game_id = 3 AND (category IS NOT ?1 OR subcategory IS NOT ?2)",
+            rusqlite::params![r.category, r.subcategory, r.id],
+        )?;
+    }
     Ok(())
 }
 
@@ -5873,6 +6029,36 @@ fn seed_mhwilds_item_sources_from_drops(conn: &Connection) -> Result<()> {
         "INSERT OR IGNORE INTO item_sources (item_id, source_type, source_id, quantity_min, quantity_max, probability) SELECT item_id, CASE method WHEN 'carve' THEN 'carve' WHEN 'capture' THEN 'capture' WHEN 'drop' THEN 'drop' WHEN 'break' THEN 'break' WHEN 'reward' THEN 'reward' ELSE method END, monster_id, quantity, quantity, probability FROM monster_drops WHERE monster_id IN (SELECT id FROM monsters WHERE game_id = 3)",
         [],
     )?;
+    Ok(())
+}
+
+fn seed_mhwilds_gather_item_sources(conn: &Connection) -> Result<()> {
+    // R2: gather locations from Fextra item pages
+    // (scripts: tmp_mhwilds_upstream/items_gather/*.txt; 773 items probed,
+    // 670 pages exist, 103 missing upstream, 101 gather rows). Same row shape
+    // as mhw gather; rank folds into conditions (none here).
+    #[derive(Deserialize)]
+    struct WildsGatherSrc {
+        item_id: i32,
+        source_type: String,
+        source_id: Option<i32>,
+        location: Option<String>,
+        probability: Option<f64>,
+        conditions: Option<String>,
+        quantity_min: Option<i32>,
+        quantity_max: Option<i32>,
+    }
+    let json_data = include_str!("../../data/mhwilds_item_sources_gather.json");
+    let sources: Vec<WildsGatherSrc> = serde_json::from_str(json_data)
+        .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
+    for s in sources {
+        if item_exists(conn, s.item_id)? {
+            conn.execute(
+                "INSERT OR IGNORE INTO item_sources (item_id, source_type, source_id, quantity_min, quantity_max, probability, location, conditions) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
+                rusqlite::params![s.item_id, s.source_type, s.source_id, s.quantity_min.unwrap_or(1), s.quantity_max.unwrap_or(1), s.probability, s.location, s.conditions],
+            )?;
+        }
+    }
     Ok(())
 }
 
@@ -5997,6 +6183,28 @@ fn seed_mhwilds_monster_tools(conn: &Connection) -> Result<()> {
             "INSERT OR IGNORE INTO monster_tools (monster_id, tool, normal, notfound, enraged, notes)
              VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
             rusqlite::params![r.monster_id, r.tool, r.normal, r.notfound, r.enraged, r.notes],
+        )?;
+    }
+    Ok(())
+}
+
+fn seed_mhwilds_monster_partbreak(conn: &Connection) -> Result<()> {
+    #[derive(Deserialize)]
+    struct WildsPartBreakJson {
+        monster_id: i32,
+        part: String,
+        part_hp: Option<i32>,
+        break_text: Option<String>,
+        extract: Option<String>,
+    }
+    let json_data = include_str!("../../data/mhwilds_monster_part_break.json");
+    let rows: Vec<WildsPartBreakJson> = serde_json::from_str(json_data)
+        .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
+    for r in &rows {
+        conn.execute(
+            "INSERT OR IGNORE INTO monster_part_break (monster_id, part, part_hp, break_text, extract)
+             VALUES (?1, ?2, ?3, ?4, ?5)",
+            rusqlite::params![r.monster_id, r.part, r.part_hp, r.break_text, r.extract],
         )?;
     }
     Ok(())
@@ -6481,14 +6689,15 @@ fn seed_mhr_weapons(conn: &Connection) -> Result<()> {
     // prepare cycle.
     let mut backfill = conn.prepare(
         "UPDATE weapons SET weapon_type = ?1, upgrade_path = ?2, sort_order = ?3, slots = ?4,
-                            icon_name = ?5, icon_color = ?6, icon_url = ?7
-         WHERE id = ?8 AND game_id = 2
+                            icon_name = ?5, icon_color = ?6, icon_url = ?7, description = COALESCE(NULLIF(description, ''), ?8)
+         WHERE id = ?9 AND game_id = 2
          AND (COALESCE(weapon_type, '') != COALESCE(?1, '')
               OR COALESCE(upgrade_path, '') != COALESCE(?2, '')
               OR COALESCE(sort_order, -1) != COALESCE(?3, -1)
               OR COALESCE(slots, '') != COALESCE(?4, '')
               OR COALESCE(icon_name, '') != COALESCE(?5, '')
-              OR COALESCE(icon_url, '') != COALESCE(?7, ''))",
+              OR COALESCE(icon_url, '') != COALESCE(?7, '')
+              OR COALESCE(description, '') != COALESCE(?8, ''))",
     )?;
     for w in &weapons {
         let slug = weapon_icon_slug(&w.weapon_type);
@@ -6502,6 +6711,7 @@ fn seed_mhr_weapons(conn: &Connection) -> Result<()> {
             w.weapon_type,
             icon_color,
             icon_url,
+            w.description,
             w.id
         ])?;
     }
@@ -6619,6 +6829,15 @@ fn seed_mhr_armor(conn: &Connection) -> Result<()> {
         conn.execute(
             "INSERT OR IGNORE INTO armor (id, game_id, name, slot_type, rank, rarity, defense_base, defense_max, resistance_fire, resistance_water, resistance_thunder, resistance_ice, resistance_dragon, slots, skills, set_id, armor_type, gender, crafting_cost, description, icon_name, icon_color, icon_url, language) VALUES (?1, 2, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, 'en')",
             rusqlite::params![a.id, a.name, a.slot_type, a.rank, a.rarity, a.defense_base, a.defense_max, a.resistance_fire, a.resistance_water, a.resistance_thunder, a.resistance_ice, a.resistance_dragon, a.slots, a.skills, set_id, a.armor_type, a.gender.clone().unwrap_or_else(|| "both".to_string()), a.crafting_cost, a.description, icon_name, icon_color, icon_url],
+        )?;
+    }
+    // Phase 2 (011-follow-up): backfill stat-generated descriptions on
+    // existing DBs (same COALESCE pattern as the MHW 010 pass). Fresh
+    // installs get them from the INSERT above.
+    for a in &armors {
+        let _ = conn.execute(
+            "UPDATE armor SET description = COALESCE(NULLIF(description, ''), ?1) WHERE id = ?2 AND game_id = 2",
+            rusqlite::params![a.description, a.id],
         )?;
     }
     Ok(())
@@ -7318,6 +7537,39 @@ fn seed_mhw_endemic_life(conn: &Connection) -> Result<()> {
 // `quest_rewards` is left empty (Fextra lists reward text, not per-item
 // counts/probabilities — calling the upstream "rewards" page directly
 // is bot-blocked, so per-item rewards are deferred).
+// Phase 1 quest rewards (scripts/parse_mhwilds_quest_rewards.py): Fextra
+// reward-text items linked with NULL quantity/probability (honest unknown)
+// and condition 'reward text'. INSERT OR IGNORE on explicit ids (960001+,
+// clear of MHR 900001-907508 and Wilds quest ids 950001+).
+fn seed_mhwilds_quest_rewards(conn: &Connection) -> Result<()> {
+    #[derive(Deserialize)]
+    struct WildsQuestReward {
+        id: i32,
+        quest_id: i32,
+        item_id: i32,
+        quantity: Option<i32>,
+        probability: Option<f64>,
+        condition: Option<String>,
+    }
+    let json_data = include_str!("../../data/mhwilds_quest_rewards.json");
+    let rewards: Vec<WildsQuestReward> = serde_json::from_str(json_data)
+        .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
+    for r in rewards {
+        let quest_ok: bool = conn
+            .query_row("SELECT 1 FROM quests WHERE id = ?1", [r.quest_id], |_| {
+                Ok(())
+            })
+            .is_ok();
+        if quest_ok && item_exists(conn, r.item_id)? {
+            conn.execute(
+                "INSERT OR IGNORE INTO quest_rewards (id, quest_id, item_id, quantity, probability, condition) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+                rusqlite::params![r.id, r.quest_id, r.item_id, r.quantity, r.probability, r.condition],
+            )?;
+        }
+    }
+    Ok(())
+}
+
 fn seed_mhwilds_quests(conn: &Connection) -> Result<()> {
     #[derive(Deserialize)]
     #[allow(dead_code)]

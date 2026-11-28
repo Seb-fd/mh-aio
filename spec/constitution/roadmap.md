@@ -17,11 +17,11 @@ Root `roadmap.md` remains the canonical phase history. This file is the ordered 
 | 009  | MHW tools (Mantles/Boosters/Palico) + Elder Melder (retro-anchor)          | `features/009-mhw-tools-melder/`        | Done    | audit 2026-09-11                                            |
 | 010  | MHW to 100% (ailments, traps, charms, set bonuses, sources)                | `features/010-mhw-100/`                 | Done    | roadmap Phase 5                                             |
 | 011  | MHR to 100% (buddy gear, rampage, talismans, status/part-break/traps)      | `features/011-mhr-100/`                 | Done    | roadmap Phase 5                                             |
-| 012  | MH Wilds quests (Fextra: Optional + Event + Assignment)                    | _no folder — shipped_                   | Done    | `seed_mhwilds_quests`                                       |
-| 013  | MH Wilds charms (76 `wilds_talisman` + talisman viewer)                    | _no folder — shipped_                   | Done    | `seed_mhwilds_charms`                                       |
-| 014  | MH Wilds small monsters (34) + endemic life (70)                           | _no folder — shipped_                   | Done    | `seed_mhwilds_small_monsters` / `seed_mhwilds_endemic_life` |
+| 012  | MH Wilds quests (Fextra: Optional + Event + Assignment)                    | `features/012-mhwilds-quests/`          | Done    | `seed_mhwilds_quests`                                       |
+| 013  | MH Wilds charms (76 `wilds_talisman` + talisman viewer)                    | `features/013-mhwilds-charms/`          | Done    | `seed_mhwilds_charms`                                       |
+| 014  | MH Wilds small monsters (34) + endemic life (70)                           | `features/014-mhwilds-small-endemic/`   | Done    | `seed_mhwilds_small_monsters` / `seed_mhwilds_endemic_life` |
 | 015  | MHW endemic life (33 curated rows, parity with Wilds)                      | `features/015-mhw-endemic/`             | Done    | docs refresh + FK fix                                       |
 
-> **Note on 012–014:** those three specs shipped without a `spec/features/` folder (the code in `seed.rs` and the `patch_mhwilds_012_014` backfill are the record). If you extend that work, open the retro-spec first.
+> **Note on 012–014:** those three specs shipped first with the code in `seed.rs` as the record (`patch_mhwilds_012_014` backfill); the `spec/features/` folders were backfilled afterwards. If you extend that work, open the retro-spec first.
 
 Game-specific UI adaptations (Focus Mode, Wirebugs, etc.) get their own spec if scoped — they no longer "ride along" implicitly with 002–004 (see 009 pattern).

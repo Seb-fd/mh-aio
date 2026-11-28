@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { selectedGame } from '$lib/stores/game'
-  import GlobalSearch from '$lib/components/global-search.svelte'
+  import { selectedGame } from '#lib/stores/game'
+  import GlobalSearch from '#lib/components/global-search.svelte'
   import { Menu, Search, X } from '@lucide/svelte'
 
   let { onMenuClick }: { onMenuClick?: () => void } = $props()

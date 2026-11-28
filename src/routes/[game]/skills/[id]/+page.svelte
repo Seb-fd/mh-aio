@@ -1,12 +1,12 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import ErrorState from '$lib/components/ui/error-state.svelte'
+  import ErrorState from '#lib/components/ui/error-state.svelte'
   import { goto } from '$app/navigation'
-  import { api, type SkillDetail } from '$lib/api'
-  import DetailHeader from '$lib/components/detail-header.svelte'
-  import Button from '$lib/components/ui/button.svelte'
-  import Skeleton from '$lib/components/ui/skeleton.svelte'
-  import EmptyState from '$lib/components/ui/empty-state.svelte'
+  import { api, type SkillDetail } from '#lib/api'
+  import DetailHeader from '#lib/components/detail-header.svelte'
+  import Button from '#lib/components/ui/button.svelte'
+  import Skeleton from '#lib/components/ui/skeleton.svelte'
+  import EmptyState from '#lib/components/ui/empty-state.svelte'
 
   const id = $derived(Number(page.params.id))
   const game = $derived(page.params.game)

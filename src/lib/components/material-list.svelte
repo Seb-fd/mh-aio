@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
-  import { selectedGame } from '$lib/stores/game'
-  import type { MaterialRef } from '$lib/api'
+  import { selectedGame } from '#lib/stores/game'
+  import type { MaterialRef } from '#lib/api'
   import { Package } from '@lucide/svelte'
 
   let {

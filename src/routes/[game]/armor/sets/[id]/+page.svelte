@@ -1,15 +1,15 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import ErrorState from '$lib/components/ui/error-state.svelte'
-  import { api, type ArmorSetDetail } from '$lib/api'
-  import DetailHeader from '$lib/components/detail-header.svelte'
-  import Skeleton from '$lib/components/ui/skeleton.svelte'
-  import EmptyState from '$lib/components/ui/empty-state.svelte'
-  import Badge from '$lib/components/ui/badge.svelte'
-  import { rankTone, formatBonus } from '$lib/utils/mh'
+  import ErrorState from '#lib/components/ui/error-state.svelte'
+  import { api, type ArmorSetDetail } from '#lib/api'
+  import DetailHeader from '#lib/components/detail-header.svelte'
+  import Skeleton from '#lib/components/ui/skeleton.svelte'
+  import EmptyState from '#lib/components/ui/empty-state.svelte'
+  import Badge from '#lib/components/ui/badge.svelte'
+  import { rankTone, formatBonus } from '#lib/utils/mh'
   import { goto } from '$app/navigation'
-  import { selectedGame } from '$lib/stores/game'
-  import ItemIcon from '$lib/components/item-icon.svelte'
+  import { selectedGame } from '#lib/stores/game'
+  import ItemIcon from '#lib/components/item-icon.svelte'
 
   const setId = $derived(Number(page.params.id))
   let set = $state<ArmorSetDetail | null>(null)

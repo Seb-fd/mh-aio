@@ -6,14 +6,14 @@
 
 **Games at 100% (content complete + verified):**
 
-- **MH2G / Freedom Unite** (`mh2g`, dbId 5) — 1244 items, 432 combines (379 Normal + 39 Alchemy + 14 Treasure), 83 monsters (54 Large + 25 Small + 4 Giant), 1500 weapons, 2075 armor (348 sets), 610 quests, 99 skills, 192 decos, 15,671 `item_sources`, 3353 drops
-- **MHP3rd** (`mhp3rd`, dbId 4) — 1065 items (Material 964 / Consumable 55 / Ammo 46), 398 combines (276 Normal + 122 Alchemy), 60 monsters (40 Large + 20 Small), 2200 drops, 972 weapons, 1106 armor (345 sets), 378 quests, 50,635 charms, 180 trap tools, Comrades gear (92/154/52)
+- **MH2G / Freedom Unite** (`mh2g`, dbId 5) — 1244 items, 432 combines (379 Normal + 39 Alchemy + 14 Treasure), 83 monsters (54 Large + 25 Small + 4 Giant), 1500 weapons, 2075 armor (348 sets), 610 quests, 99 skills, 192 decos, 15,682 `item_sources`, 3379 drops
+- **MHP3rd** (`mhp3rd`, dbId 4) — 1044 items (Material 943 / Consumable 55 / Ammo 46), 263 combines (202 Normal + 61 Alchemy), 60 monsters (40 Large + 20 Small), 1957 drops, 973 weapons, 1106 armor (344 sets), 378 quests, 50,635 charms, 240 trap tools, Comrades gear (92/154/52)
 - **MHW + Iceborne** (`mhw`, dbId 1) — 1359 items, 186 combines, 94 monsters (23 Small + 71 Large), 5826 drops, 3544 weapons, 1595 armor (351 sets), 521 quests, 404 decos, 788 weakness rows, 721 ailment rows, 465 trap rows, 317 hunter charms, Melder (211 recipes), Mantles/Boosters (20), Palico Gadgets (8 + 38 levels), **33 endemic creatures**
-- **MH Rise + Sunbreak** (`mhr`, dbId 2) — 1668 items, 178 combines, 112 monsters (78 Large + 34 Small), 6403 drops, 3953 weapons, 1591 armor (410 sets), 946 quests / 6426 rewards, 147 skills, 243 decos, status ailments + part-break + traps, buddy gear (322 Palico + 362 Palamute), rampage (247 skills / 26 decos / 6822 links), 11,849 talismans
+- **MH Rise + Sunbreak** (`mhr`, dbId 2) — 1668 items, 178 combines, 112 monsters (78 Large + 34 Small), 6532 drops, 3953 weapons, 1591 armor (410 sets), 946 quests / 7277 rewards, 147 skills, 243 decos, status ailments + part-break + traps, buddy gear (322 Palico + 362 Palamute), rampage (247 skills / 26 decos / 6822 links), 11,849 talismans
 
 **Games seeded beyond core:**
 
-- **MH Wilds** (`mhwilds`, dbId 3) — 773 items, 120 combines, 68 monsters (34 Large + 34 Small), 1399 drops, 1188 weapons, 714 armor (183 sets), 179 skills, 361 decos, 174 quests (Optional 81 / Event 60 / Assignment 33), 76 Wilds talismans, **70 endemic creatures**, 324 weakness rows. Seeded via specs `012` (quests) + `013` (charms) + `014` (small monsters + endemic). _Documented gap: no `quest_rewards` (upstream exposes reward text, not per-item counts)._
+- **MH Wilds** (`mhwilds`, dbId 3) — 773 items (Consumable 97 / Ammo 27 / Misc 20 / Material 629), 120 combines, 68 monsters (34 Large + 34 Small), 1677 drops, 324 part-break HP rows, 1638 item sources (1537 drop-derived + 101 Fextra gather), 1188 weapons, 714 armor (183 sets), 202 skills, 361 decos, 174 quests (Optional 81 / Event 60 / Assignment 33), 1341 reward-text `quest_rewards` (NULL rates, honest unknown), 76 Wilds talismans, **70 endemic creatures**, 324 weakness rows. Seeded via specs `012` (quests) + `013` (charms) + `014` (small monsters + endemic) + `017` (Phase-1 top-ups).
 
 Specs done: `000` MH2G · `001` MHP3rd · `002`+`002b` MHW core+gaps · `003` MHR · `004` MHWilds core · `005` builds · `006` favorites · `007` import panel · `008` mobile (spec written) · `009` MHW tools/Melder · `010` MHW 100% · `011` MHR 100% · `012` Wilds quests · `013` Wilds charms · `014` Wilds small/endemic · `015` MHW endemic life.
 
@@ -76,7 +76,7 @@ Specs done: `000` MH2G · `001` MHP3rd · `002`+`002b` MHW core+gaps · `003` MH
 
 ### Data Fidelity (MHP2G) — Updated
 
-- [x] 2075 armor pieces (348 sets), **1244 items** (1083 fully sourced + 161 upstream books/ores/fish/meats/insects/seeds/herbs/mushrooms/eggs; **15,671 `item_sources` rows** across `gather/mining/bug/fish` from `maps.json`, `shop` 5 merchants consolidated, `trade` Veggie Elder + Trenya Boat + Pokke Points, `farm` Pokke Farm spots/trees, `small monsters` via `Monsters/monsters-material.json`, plus `monster_drops`/`quest_rewards`; verified vs `MHP2G` ISO `DATA.BIN` offsets), **432 combine recipes** (379 Normal + 39 Alchemy + 14 Treasure, with `combine_type`/`chance` and Book order), 83 monsters (54 Large + 25 Small + 4 Giant), 1500 weapons (11 types), 610 quests (Training 140 / Treasure 7 / Event 37 / Challenge 14), 99 skill families (214 abilities), 192 decorations
+- [x] 2075 armor pieces (348 sets), **1244 items** (1083 fully sourced + 161 upstream books/ores/fish/meats/insects/seeds/herbs/mushrooms/eggs; **15,682 `item_sources` rows** across `gather/mining/bug/fish` from `maps.json`, `shop` 5 merchants consolidated, `trade` Veggie Elder + Trenya Boat + Pokke Points, `farm` Pokke Farm spots/trees, `small monsters` via `Monsters/monsters-material.json`, plus `monster_drops`/`quest_rewards`; verified vs `MHP2G` ISO `DATA.BIN` offsets), **432 combine recipes** (379 Normal + 39 Alchemy + 14 Treasure, with `combine_type`/`chance` and Book order), 83 monsters (54 Large + 25 Small + 4 Giant), 1500 weapons (11 types), 610 quests (Training 140 / Treasure 7 / Event 37 / Challenge 14), 99 skill families (214 abilities), 192 decorations
 - [x] Item taxonomy re-derived from ISO `tmp_mhfu_upstream/items.json` `icon` + verb: `Consumable 128 / Material 1037 / Ammo 79` (sums to 1244) with `subcategory` (`Recovery, Buff, Food, Charm, Husk, Coating, Ore, Monster Material` etc.; `Powercharm/Powertalon` → `Consumable • Charm`, `Huskberry` → `Ammo • Husk`), 67 fixes (Power Juice, Mega Juice, Cold Meat, Gourmet Fish, Deodorant, 27 Bowgun S)
 - [x] Monster order faithful to UMD Hunter's Notes (Felyne 1 … White Fatalis 83, `ORDER BY id`); Large/Small selector preserves order
 - [x] Weapon order faithful to Smith tree (`Great Sword → Bow`, `ORDER BY CASE weapon_type`, `src-tauri/src/db/queries.rs`)
@@ -88,15 +88,15 @@ Specs done: `000` MH2G · `001` MHP3rd · `002`+`002b` MHW core+gaps · `003` MH
 
 ### Data — Monster Hunter Portable 3rd (MHP3rd / `mhp3rd`, DB id 4) — Seeded
 
-- [x] **1065 items** (`Material 964 / Consumable 55 / Ammo 46`), **291 descriptions** (17 EN + 274 JP flagged with 🇯🇵 badge), **181 buy prices**; chest-order `id` remapped (0 dangling refs). **398 combines** (276 Normal in `調合リスト` book order + 122 Alchemy) with `chance` (0 Treasure by design).
-- [x] **60 monsters** (40 Large + 20 Small), **2200 drops** (carve/capture/break/drop with rank/part/probability) across all droptable monsters; **monster weaknesses (213 rows) / equipment (4458 rows)** seeded.
-- [x] **972 weapons**, **1106 armor pieces** (345 sets via `derive_set_name`), **8242 `armor_materials` / 4218 `weapon_materials` + 3856 craft rows** resolved.
-- [x] **378 quests** (`village 96 · guild_low 88 · guild_high 100 · event 52 · drink 16 · training 10 · hot_spring 7 · challenge 6 · nyanta 3`), all 378 carry `name_original` (JP quest-board title = in-game order). Bilingual fields: `location_original`/`objective_original`/`description_original`. **1864 `quest_rewards`.**
-- [x] **Skills (101) / decorations (164)** + `armor_skill_points` (4189) / `weapon_skill_points` / `decoration_materials` (523).
+- [x] **1044 items** (`Material 943 / Consumable 55 / Ammo 46`), **291 descriptions** (17 EN + 274 JP flagged with 🇯🇵 badge), **181 buy prices**; chest-order `id` remapped (0 dangling refs). **263 combines** (202 Normal in `調合リスト` book order + 61 Alchemy) with `chance` (0 Treasure by design).
+- [x] **60 monsters** (40 Large + 20 Small), **1957 drops** (carve/capture/break/drop with rank/part/probability) across all droptable monsters; **monster weaknesses (213 rows) / equipment (4458 rows)** seeded.
+- [x] **973 weapons**, **1106 armor pieces** (344 sets via `derive_set_name`), **4130 `armor_materials` / 2374 `weapon_materials` + 3829 craft rows** resolved.
+- [x] **378 quests** (`village 96 · guild_low 88 · guild_high 100 · event 52 · drink 16 · training 10 · hot_spring 7 · challenge 6 · nyanta 3`), all 378 carry `name_original` (JP quest-board title = in-game order). Bilingual fields: `location_original`/`objective_original`/`description_original`. **1862 `quest_rewards`.**
+- [x] **Skills (101) / decorations (164)** + `armor_skill_points` (4189) / `weapon_skill_points` / `decoration_materials` (514).
 - [x] **Charms** 50,635 excavated generator rows (Dragon 10,552 / King 22,439 / Queen 17,644) + `charm_skills` (93,873) with a skill-search browser.
 - [x] **Comrades** gear: 92 weapons / 154 armor / 52 skills.
-- [x] **Trap tools** 180 rows (`monster_tools`).
-- [x] **Item sources** 4099 rows from `mhp3wiki.info`; small-monster `carve/drop/capture` rows (`source_id NULL`) made visible in item detail by SDD 001 fix (`get_item_sources` exclusion now only applies with `source_id NOT NULL`). See `docs/fidelity-report.md` § _MH P3rd — Item Catalog & Acquisition_.
+- [x] **Trap tools** 240 rows (`monster_tools`).
+- [x] **Item sources** 3856 rows from `mhp3wiki.info`; small-monster `carve/drop/capture` rows (`source_id NULL`) made visible in item detail by SDD 001 fix (`get_item_sources` exclusion now only applies with `source_id NOT NULL`). See `docs/fidelity-report.md` § _MH P3rd — Item Catalog & Acquisition_.
 
 ### Data — Monster Hunter World + Iceborne (MHW / `mhw`, DB id 1) — Seeded
 
@@ -104,8 +104,8 @@ Specs done: `000` MH2G · `001` MHP3rd · `002`+`002b` MHW core+gaps · `003` MH
 - [x] **94 monsters** (**23 Small + 71 Large** incl. variants Azure/Seething/Blackveil/Ruiner/Fatalis/Alatreon/Safi, species corrected, MHWorldData descriptions, 94 offline icons). _`monsters.size` backfilled from the committed JSON by `patch_mhw_015_small_size` — 13 pack creatures had drifted to `Large` on pre-015 installs because `INSERT OR IGNORE` never corrects `size`._
 - [x] **3544 weapons** (14 types Great Sword→Bow incl. Charge Blade/Insect Glaive, Smith tree `sort_order` DFS, 12-HEX per-rarity icons r1..r12, sharpness/slots/element/status)
 - [x] **5826 monster drops** (MHWorldData `monster_rewards.csv` + Fandom extras, `rank` Low/High/Master, `probability` %, `method` carve/break/reward, `part` Horn/Wing) + **6821 `item_sources`** + **10,056 `weapon_craft` / 9,719 `weapon_materials`**
-- [x] **1595 armor** (351 sets via `derive_set_name`) / 5887 `armor_materials`, **521 quests** / 3675 `quest_rewards` (ids offset `100101+` to avoid MH2G PK collision), **179 skills** / 419 levels, **186 combines** (Normal-only: MHW crafting + Melder model), **211 Melder recipes**, **20 Mantles/Boosters**, **8 Palico Gadgets** + 38 levels — see `spec/features/009-mhw-tools-melder/`
-- [x] **MHW gaps closed** (spec `002b-mhw-gaps` DONE): **404 decorations** (MHWorldData, rarity + skill icons), **788 weakness rows** across 88 monsters (per-part hitzones: cut/impact/shot + elements), **~20k derived equipment links** (19885 rows via material drops), **911 gather rows** (5 maps, area + rank conditions), **179 skills** (+`Kulve Taroth Essence`) with **weapon_skill_points** for 638 special-skill weapons (bare-name fallback, points = max_level)
+- [x] **1595 armor** (351 sets via `derive_set_name`) / 5887 `armor_materials`, **521 quests** / 4176 `quest_rewards` (ids offset `100101+` to avoid MH2G PK collision), **179 skills** / 419 levels, **186 combines** (Normal-only: MHW crafting + Melder model), **211 Melder recipes**, **20 Mantles/Boosters**, **8 Palico Gadgets** + 38 levels — see `spec/features/009-mhw-tools-melder/`
+- [x] **MHW gaps closed** (spec `002b-mhw-gaps` DONE): **404 decorations** (MHWorldData, rarity + skill icons), **788 weakness rows** across 88 monsters (per-part hitzones: cut/impact/shot + elements), **~20k derived equipment links** (20224 rows via material drops), **911 gather rows** (5 maps, area + rank conditions), **179 skills** (+`Kulve Taroth Essence`) with **weapon_skill_points** for 638 special-skill weapons (bare-name fallback, points = max_level)
 - [x] **010-mhw-100 follow-up DONE**: **721 ailment rows** / **465 trap rows** / **317 hunter charms** + 1247 materials + 207 previous-links (rank tree I→V browser) / set bonuses **+58 `skill2`** fills (351/351 sets verified) / descriptions 3544+1595+94 / deco acquisition **398/404** / melder sources **212** / shop **56** / Hoarfrost+Guiding gather **75**
 - [x] **015-mhw-endemic DONE**: **33 curated endemic creatures** in `endemic_life` (8 bugs incl. Vigorwasp/Flashbug/Thunderbug/Godbug + 23 small-monster packs + 2 special Boaboa Snowman/Gajalaka Trap). `kind` = Slinger-ammo yield for parity with Wilds. `uq_endemic_life_game_id` UNIQUE index added.
 - [x] **Sidebar** sticky (`h-screen` + `overflow-y-auto`) for long Weapons/Armors lists; **Weapons** filter no longer shows `All` (default `Great Sword`), **Items/Monsters** Chest order `COALESCE(sort_order,id)`
@@ -113,18 +113,18 @@ Specs done: `000` MH2G · `001` MHP3rd · `002`+`002b` MHW core+gaps · `003` MH
 
 ### Data — Monster Hunter Wilds (`mhwilds`, DB id 3) — Seeded
 
-- [x] **68 monsters** (34 Large via MHDB Wilds API + 34 Small) with descriptions, **324 weakness rows** (per-part multipliers ×100: slash/blunt/pierce + elements) + **1399 drops** (Low/High rank)
-- [x] **773 items** (Material with descriptions, rarity/sell/carry) + **120 crafting combines**; **179 skills** / 442 levels; **361 decorations** (slot/rarity/skills)
+- [x] **68 monsters** (34 Large via MHDB Wilds API + 34 Small) with descriptions, **324 weakness rows** (per-part multipliers ×100: slash/blunt/pierce + elements) + **1677 drops** (Low/High rank)
+- [x] **773 items** (Material with descriptions, rarity/sell/carry) + **120 crafting combines**; **202 skills** / 442 levels; **361 decorations** (slot/rarity/skills)
 - [x] **1188 weapons** (14 types, per-type Smith `sort_order`, sharpness/slots/element/status/skills, forge+upgrade materials) + **714 armor** (183 sets, resistances/skills/materials) + derived equipment links (3772 rows) + armor/weapon skill points
 - [x] **012-014 follow-up DONE**: **174 quests** (Optional 81 / Event 60 / Assignment 33), **76 Wilds talismans**, **34 small monsters** merged into `monsters` with `size='small'`, **70 endemic creatures** in `endemic_life` (shared UI with `/mhw/endemic`)
 
 ### Data — Monster Hunter Rise (`mhr`, DB id 2) — Seeded (base + Sunbreak v16)
 
-- [x] **112 monsters** (78 Large + 34 Small, descriptions) + **624 weakness rows** (per-part hitzones) + **6403 drops** (carve/break/reward/drop/palico/capture, Low/High/Master)
-- [x] **1668 items** (`Material 1497 / Consumable 80 / Ammo 65 / Decoration 26`, taxonomy + descriptions), **946 quests** (all hubs incl. Anomaly/Follower) / **6426 rewards**, **147 skills** / 459 levels, **243 decorations** (levels/materials/prices)
+- [x] **112 monsters** (78 Large + 34 Small, descriptions) + **624 weakness rows** (per-part hitzones) + **6532 drops** (carve/break/reward/drop/palico/capture, Low/High/Master)
+- [x] **1668 items** (`Material 1497 / Consumable 80 / Ammo 65 / Decoration 26`, taxonomy + descriptions), **946 quests** (all hubs incl. Anomaly/Follower) / **7277 rewards**, **147 skills** / 459 levels, **243 decorations** (levels/materials/prices)
 - [x] **3953 weapons** (14 types, Smith sort, attack/affinity/element/status/sharpness/rarity/defense/materials/tree) + **1591 armor** (410 sets, defense/res/slots/skill-levels/materials) + derived equipment (21920 rows) + skill points
 - [x] **011-mhr-100 follow-up DONE**: **1120 ailment rows** + part-break (`monster_part_break`) + **270 trap rows** + buddy gear (322 weapons / 362 armor) + rampage (247 skills / 26 decos / 6822 weapon links) + **11,849 talismans** + **178 combines** (`item-mix` → `item_combine`, chance 100)
-- [x] Documented N/A: Rise has no armor set bonuses (`bonus_skill` 0/410 non-null), no weapon descriptions upstream, no deco slot-size badges, no wirebug widget, dango/switch/endemic reference lists stay inline-only.
+- [x] Documented N/A: Rise has no armor set bonuses (`bonus_skill` 0/410 non-null), weapon/armor descriptions generated as deterministic stat summaries (Phase 2, spec `018`; Kiranico exposes no Rise gear flavor text), no deco slot-size badges, no wirebug widget, dango/switch/endemic reference lists stay inline-only. Anomaly investigations ship as 57 `mystery`-hub quests (banked by `mh2g_mhp3rd_mhw_phase3_gaps`); qurious crafting is per-weapon rolled augmentation (procedural, unbounded — no table, by design).
 
 ### Backend (Rust / Tauri)
 
@@ -136,7 +136,7 @@ Specs done: `000` MH2G · `001` MHP3rd · `002`+`002b` MHW core+gaps · `003` MH
 ### Build
 
 - [x] `cargo build` — clean
-- [x] `cargo test` — **48 tests pass** (ASS rank-gate + robust tiers/hunter types + global_search + idempotency/migration dedup + small-monster visibility + MHW quest offset + MHW 010 phases A/B/C + set-bonus display + MHP3rd charms + MHR 011 phases A/B/C/D/E + `mhp3rd_gear_fix_fk_regression_1931524` + `mhw_015_endemic` + `mhw_015_small_size_backfill`)
+- [x] `cargo test` — **56 tests pass** (ASS rank-gate + robust tiers/hunter types + global_search + idempotency/migration dedup + small-monster visibility + MHW quest offset + MHW 010 phases A/B/C + set-bonus display + MHP3rd charms + MHR 011 phases A/B/C/D/E + `mhp3rd_gear_fix_fk_regression_1931524` + `mhw_015_endemic` + `mhw_015_small_size_backfill` + quest-reward variants + MHR category backfill + N/A registry + Wilds Phase-1 top-ups + MHR Phase-2 descriptions + Phase-3 deep-gap pins + Phase-4 cross-game pins)
 - [x] `npx svelte-check` — 0 errors, 0 warnings
 - [x] `cargo clippy -D warnings` + `cargo fmt --check` + `prettier --check` + `eslint` — clean
 - [x] `node scripts/check-version.js` — version sync OK

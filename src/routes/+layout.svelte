@@ -1,12 +1,12 @@
 <script lang="ts">
   import '../app.css'
   import { page } from '$app/state'
-  import { selectedGame } from '$lib/stores/game'
-  import { toolbarTarget, toolbarCount } from '$lib/stores/toolbar'
-  import { getQueryClient } from '$lib/query-client'
+  import { selectedGame } from '#lib/stores/game'
+  import { toolbarTarget, toolbarCount } from '#lib/stores/toolbar'
+  import { getQueryClient } from '#lib/query-client'
   import { QueryClientProvider } from '@tanstack/svelte-query'
-  import Sidebar from '$lib/components/sidebar.svelte'
-  import Header from '$lib/components/header.svelte'
+  import Sidebar from '#lib/components/sidebar.svelte'
+  import Header from '#lib/components/header.svelte'
 
   const queryClient = getQueryClient()
 

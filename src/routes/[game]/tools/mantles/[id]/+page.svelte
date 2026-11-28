@@ -1,11 +1,11 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import ErrorState from '$lib/components/ui/error-state.svelte'
-  import { api, type MhwMantle } from '$lib/api'
-  import DetailHeader from '$lib/components/detail-header.svelte'
-  import ItemIcon from '$lib/components/item-icon.svelte'
-  import Skeleton from '$lib/components/ui/skeleton.svelte'
-  import EmptyState from '$lib/components/ui/empty-state.svelte'
+  import ErrorState from '#lib/components/ui/error-state.svelte'
+  import { api, type MhwMantle } from '#lib/api'
+  import DetailHeader from '#lib/components/detail-header.svelte'
+  import ItemIcon from '#lib/components/item-icon.svelte'
+  import Skeleton from '#lib/components/ui/skeleton.svelte'
+  import EmptyState from '#lib/components/ui/empty-state.svelte'
   import { Timer, RefreshCw } from '@lucide/svelte'
   const id = $derived(Number(page.params.id))
   let mantle = $state<MhwMantle | null>(null)

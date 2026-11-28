@@ -1,0 +1,2270 @@
+[
+ {
+  "monster_id": 20001,
+  "part": "Head",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20001,
+  "part": "Head Hide",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20001,
+  "part": "Head Wear",
+  "part_hp": 55,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20001,
+  "part": "Left Front Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20001,
+  "part": "Left Hind Leg",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20001,
+  "part": "Left Wing Arm",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20001,
+  "part": "Left Wing Arm Hide",
+  "part_hp": 550,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20001,
+  "part": "Left Wing Arm Wear",
+  "part_hp": 28,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20001,
+  "part": "Neck",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20001,
+  "part": "Right Front Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20001,
+  "part": "Right Hind Leg",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20001,
+  "part": "Right Wing Arm",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20001,
+  "part": "Right Wing Arm Hide",
+  "part_hp": 550,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20001,
+  "part": "Right Wing Arm Wear",
+  "part_hp": 28,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20001,
+  "part": "Tail",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20001,
+  "part": "Torso",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20002,
+  "part": "Head",
+  "part_hp": 360,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20002,
+  "part": "Left Front Leg",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20002,
+  "part": "Left Hind Leg",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20002,
+  "part": "Right Front Leg",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20002,
+  "part": "Right Hind Leg",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20002,
+  "part": "Tail Hair",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20002,
+  "part": "Torso",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20003,
+  "part": "Head",
+  "part_hp": 700,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20003,
+  "part": "Hide",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20003,
+  "part": "Left Leg",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20003,
+  "part": "Left Wing",
+  "part_hp": 260,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20003,
+  "part": "Right Leg",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20003,
+  "part": "Right Wing",
+  "part_hp": 260,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20003,
+  "part": "Tail",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20003,
+  "part": "Torso",
+  "part_hp": 260,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20004,
+  "part": "Head",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20004,
+  "part": "Left Front Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20004,
+  "part": "Left Hind Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20004,
+  "part": "Left Nail",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20004,
+  "part": "Petal",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20004,
+  "part": "Right Front Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20004,
+  "part": "Right Hind Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20004,
+  "part": "Right Nail",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20004,
+  "part": "Tail",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20004,
+  "part": "Torso",
+  "part_hp": 350,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20005,
+  "part": "Head",
+  "part_hp": 600,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20005,
+  "part": "Left Front Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20005,
+  "part": "Left Hind Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20005,
+  "part": "Right Front Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20005,
+  "part": "Right Hind Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20005,
+  "part": "Tail",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20005,
+  "part": "Torso",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20006,
+  "part": "Head",
+  "part_hp": 360,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20006,
+  "part": "Hide",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20006,
+  "part": "Left Front Leg",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20006,
+  "part": "Left Hind Leg",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20006,
+  "part": "Left Nail",
+  "part_hp": 50,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20006,
+  "part": "Mantle",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20006,
+  "part": "Poisonous Thorn",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20006,
+  "part": "Right Front Leg",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20006,
+  "part": "Right Hind Leg",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20006,
+  "part": "Right Nail",
+  "part_hp": 100,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20006,
+  "part": "Stomach",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20006,
+  "part": "Torso",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20007,
+  "part": "Antennae",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20007,
+  "part": "Head",
+  "part_hp": 800,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20007,
+  "part": "Left Front Leg",
+  "part_hp": 350,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20007,
+  "part": "Left Hind Leg",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20007,
+  "part": "Left Wing",
+  "part_hp": 100,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20007,
+  "part": "Left Wing Legs",
+  "part_hp": 750,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20007,
+  "part": "Neck",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20007,
+  "part": "Right Front Leg",
+  "part_hp": 350,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20007,
+  "part": "Right Hind Leg",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20007,
+  "part": "Right Wing",
+  "part_hp": 100,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20007,
+  "part": "Right Wing Legs",
+  "part_hp": 750,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20007,
+  "part": "Tail",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20007,
+  "part": "Torso",
+  "part_hp": 450,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20008,
+  "part": "Back",
+  "part_hp": 450,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20008,
+  "part": "Head",
+  "part_hp": 450,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20008,
+  "part": "Left Leg",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20008,
+  "part": "Left Wing",
+  "part_hp": 140,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20008,
+  "part": "Neck",
+  "part_hp": 450,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20008,
+  "part": "Right Leg",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20008,
+  "part": "Right Wing",
+  "part_hp": 140,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20008,
+  "part": "Stomach",
+  "part_hp": 450,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20008,
+  "part": "Tail",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20009,
+  "part": "Head",
+  "part_hp": 800,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20009,
+  "part": "Hide",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20009,
+  "part": "Left Leg",
+  "part_hp": 350,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20009,
+  "part": "Left Wing",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20009,
+  "part": "Left Wing Blade",
+  "part_hp": 800,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20009,
+  "part": "Right Leg",
+  "part_hp": 350,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20009,
+  "part": "Right Wing",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20009,
+  "part": "Right Wing Blade",
+  "part_hp": 800,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20009,
+  "part": "Tail",
+  "part_hp": 350,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20009,
+  "part": "Torso",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20010,
+  "part": "Head",
+  "part_hp": 600,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20010,
+  "part": "Left Front Leg",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20010,
+  "part": "Left Hind Leg",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20010,
+  "part": "Right Front Leg",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20010,
+  "part": "Right Hind Leg",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20010,
+  "part": "Tail",
+  "part_hp": 450,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20010,
+  "part": "Torso",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20011,
+  "part": "Head",
+  "part_hp": 360,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20011,
+  "part": "Left Front Leg",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20011,
+  "part": "Left Hind Leg",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20011,
+  "part": "Right Front Leg",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20011,
+  "part": "Right Hind Leg",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20011,
+  "part": "Tail Hair",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20011,
+  "part": "Torso",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20012,
+  "part": "Head",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20012,
+  "part": "Left Front Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20012,
+  "part": "Left Hind Leg",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20012,
+  "part": "Neck",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20012,
+  "part": "Right Front Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20012,
+  "part": "Right Hind Leg",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20012,
+  "part": "Tail",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20012,
+  "part": "Torso",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20013,
+  "part": "Head",
+  "part_hp": 440,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20013,
+  "part": "Left Leg",
+  "part_hp": 350,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20013,
+  "part": "Left Wing",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20013,
+  "part": "Right Leg",
+  "part_hp": 350,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20013,
+  "part": "Right Wing",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20013,
+  "part": "Tail",
+  "part_hp": 440,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20013,
+  "part": "Torso",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20014,
+  "part": "Ass",
+  "part_hp": 100,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20014,
+  "part": "Head",
+  "part_hp": 280,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20014,
+  "part": "Left Front Leg",
+  "part_hp": 750,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20014,
+  "part": "Left Hind Leg",
+  "part_hp": 120,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20014,
+  "part": "Right Front Leg",
+  "part_hp": 750,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20014,
+  "part": "Right Hind Leg",
+  "part_hp": 120,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20014,
+  "part": "Tongue",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20014,
+  "part": "Torso",
+  "part_hp": 140,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20015,
+  "part": "Dorsal Fin",
+  "part_hp": 540,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20015,
+  "part": "Head",
+  "part_hp": 220,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20015,
+  "part": "Left Hind Leg",
+  "part_hp": 540,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20015,
+  "part": "Left Leg",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20015,
+  "part": "Left Nail",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": null
+ },
+ {
+  "monster_id": 20015,
+  "part": "Right Hind Leg",
+  "part_hp": 540,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20015,
+  "part": "Right Leg",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20015,
+  "part": "Right Nail",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": null
+ },
+ {
+  "monster_id": 20015,
+  "part": "Tail",
+  "part_hp": 600,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20015,
+  "part": "Torso",
+  "part_hp": 600,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20016,
+  "part": "Head",
+  "part_hp": 320,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20016,
+  "part": "Hide",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20016,
+  "part": "Left Leg",
+  "part_hp": 600,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20016,
+  "part": "Left Wing",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20016,
+  "part": "Neck",
+  "part_hp": 210,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20016,
+  "part": "Nose",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20016,
+  "part": "Right Leg",
+  "part_hp": 600,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20016,
+  "part": "Right Wing",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20016,
+  "part": "Tail",
+  "part_hp": 320,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20016,
+  "part": "Torso",
+  "part_hp": 350,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20017,
+  "part": "Head",
+  "part_hp": 800,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20017,
+  "part": "Left Front Leg",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20017,
+  "part": "Left Hind Leg",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20017,
+  "part": "Neck",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20017,
+  "part": "Right Front Leg",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20017,
+  "part": "Right Hind Leg",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20017,
+  "part": "Tail",
+  "part_hp": 600,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20017,
+  "part": "Torso",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20018,
+  "part": "Head",
+  "part_hp": 520,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20018,
+  "part": "Left Leg",
+  "part_hp": 220,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20018,
+  "part": "Left Wing",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20018,
+  "part": "Neck",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20018,
+  "part": "Right Leg",
+  "part_hp": 220,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20018,
+  "part": "Right Wing",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20018,
+  "part": "Tail",
+  "part_hp": 340,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20018,
+  "part": "Torso",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20019,
+  "part": "Back",
+  "part_hp": 450,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20019,
+  "part": "Head",
+  "part_hp": 750,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20019,
+  "part": "Left Front Leg",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20019,
+  "part": "Left Hind Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20019,
+  "part": "Right Front Leg",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20019,
+  "part": "Right Hind Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20019,
+  "part": "Tail",
+  "part_hp": 750,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20019,
+  "part": "Torso",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20020,
+  "part": "Head",
+  "part_hp": 800,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20020,
+  "part": "Hide",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20020,
+  "part": "Left Leg",
+  "part_hp": 350,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20020,
+  "part": "Left Wing",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20020,
+  "part": "Left Wing Blade",
+  "part_hp": 800,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20020,
+  "part": "Right Leg",
+  "part_hp": 350,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20020,
+  "part": "Right Wing",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20020,
+  "part": "Right Wing Blade",
+  "part_hp": 800,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20020,
+  "part": "Tail",
+  "part_hp": 350,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20020,
+  "part": "Torso",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20021,
+  "part": "Back",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20021,
+  "part": "Head",
+  "part_hp": 600,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20021,
+  "part": "Hide",
+  "part_hp": null,
+  "break_text": null,
+  "extract": null
+ },
+ {
+  "monster_id": 20021,
+  "part": "Left Front Leg",
+  "part_hp": 600,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20021,
+  "part": "Left Hind Leg",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20021,
+  "part": "Right Front Leg",
+  "part_hp": 600,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20021,
+  "part": "Right Hind Leg",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20021,
+  "part": "Stomach",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20021,
+  "part": "Tail",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20021,
+  "part": "Tail Tip",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20022,
+  "part": "Head",
+  "part_hp": 440,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20022,
+  "part": "Left Leg",
+  "part_hp": 220,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20022,
+  "part": "Left Wing",
+  "part_hp": 180,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20022,
+  "part": "Neck",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20022,
+  "part": "Right Leg",
+  "part_hp": 220,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20022,
+  "part": "Right Wing",
+  "part_hp": 180,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20022,
+  "part": "Tail",
+  "part_hp": 440,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20022,
+  "part": "Torso",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20023,
+  "part": "Head",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20023,
+  "part": "Left Front Arm",
+  "part_hp": 250,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20023,
+  "part": "Left Hind Arm",
+  "part_hp": 180,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20023,
+  "part": "Left Side Arm",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20023,
+  "part": "Mouth",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20023,
+  "part": "Right Front Arm",
+  "part_hp": 250,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20023,
+  "part": "Right Hind Arm",
+  "part_hp": 180,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20023,
+  "part": "Right Side Arm",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20023,
+  "part": "Tentacle",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20023,
+  "part": "Torso",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20023,
+  "part": "Umbrella",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20024,
+  "part": "Head",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20024,
+  "part": "Left Leg",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20024,
+  "part": "Left Wing",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20024,
+  "part": "Neck",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20024,
+  "part": "Right Leg",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20024,
+  "part": "Right Wing",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20024,
+  "part": "Tail",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20024,
+  "part": "Torso",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20025,
+  "part": "Head",
+  "part_hp": 450,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20025,
+  "part": "Left Front Leg",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20025,
+  "part": "Left Hind Leg",
+  "part_hp": 800,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20025,
+  "part": "Right Front Leg",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20025,
+  "part": "Right Hind Leg",
+  "part_hp": 800,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20025,
+  "part": "Tail",
+  "part_hp": 270,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20025,
+  "part": "Torso",
+  "part_hp": 800,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20025,
+  "part": "Waterfilm Left Body",
+  "part_hp": 130,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20025,
+  "part": "Waterfilm Left Front Leg",
+  "part_hp": 130,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20025,
+  "part": "Waterfilm Left Head",
+  "part_hp": 130,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20025,
+  "part": "Waterfilm Left Tail",
+  "part_hp": 130,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20025,
+  "part": "Waterfilm Right Body",
+  "part_hp": 130,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20025,
+  "part": "Waterfilm Right Front Leg",
+  "part_hp": 130,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20025,
+  "part": "Waterfilm Right Head",
+  "part_hp": 130,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20025,
+  "part": "Waterfilm Right Tail",
+  "part_hp": 130,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20025,
+  "part": "Waterfilm Tail",
+  "part_hp": 130,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20026,
+  "part": "Frozen Bigcore After",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20026,
+  "part": "Frozen Bigcore Before",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20026,
+  "part": "Frozen Core Waist",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20026,
+  "part": "Head",
+  "part_hp": 350,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20026,
+  "part": "Left Front Leg",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20026,
+  "part": "Left Hind Leg",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20026,
+  "part": "Neck",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20026,
+  "part": "Right Front Leg",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20026,
+  "part": "Right Hind Leg",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20026,
+  "part": "Tail",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20026,
+  "part": "Torso",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20027,
+  "part": "Head",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20027,
+  "part": "Hide",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20027,
+  "part": "Left Front Arm",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20027,
+  "part": "Left Hind Arm",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20027,
+  "part": "Left Side Arm",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20027,
+  "part": "Mouth",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20027,
+  "part": "Right Front Arm",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20027,
+  "part": "Right Hind Arm",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20027,
+  "part": "Right Side Arm",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20027,
+  "part": "Tentacle",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20027,
+  "part": "Torso",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20027,
+  "part": "Umbrella",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20028,
+  "part": "Back",
+  "part_hp": 210,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20028,
+  "part": "Head",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20028,
+  "part": "Left Front Leg",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20028,
+  "part": "Left Hind Leg",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20028,
+  "part": "Neck",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20028,
+  "part": "Right Front Leg",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20028,
+  "part": "Right Hind Leg",
+  "part_hp": 240,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20028,
+  "part": "Tail",
+  "part_hp": 280,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20028,
+  "part": "Tail Tip",
+  "part_hp": 210,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20028,
+  "part": "Torso",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20029,
+  "part": "Head",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20029,
+  "part": "Hide",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20029,
+  "part": "Left Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20029,
+  "part": "Left Wing",
+  "part_hp": 520,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20029,
+  "part": "Neck",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20029,
+  "part": "Right Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20029,
+  "part": "Right Wing",
+  "part_hp": 520,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20029,
+  "part": "Tail",
+  "part_hp": 520,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20029,
+  "part": "Torso",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20030,
+  "part": "Head",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20030,
+  "part": "Left Front Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20030,
+  "part": "Left Hind Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20030,
+  "part": "Right Front Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20030,
+  "part": "Right Hind Leg",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20030,
+  "part": "Tail",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20030,
+  "part": "Torso",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20031,
+  "part": "Back",
+  "part_hp": 450,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20031,
+  "part": "Chest",
+  "part_hp": 800,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20031,
+  "part": "Front Legs",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20031,
+  "part": "Head",
+  "part_hp": 850,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20031,
+  "part": "Hide",
+  "part_hp": null,
+  "break_text": null,
+  "extract": null
+ },
+ {
+  "monster_id": 20031,
+  "part": "Hind Legs",
+  "part_hp": 550,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20031,
+  "part": "Neck",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20031,
+  "part": "Tail",
+  "part_hp": 600,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20031,
+  "part": "Torso",
+  "part_hp": 400,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20032,
+  "part": "Head",
+  "part_hp": 350,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20032,
+  "part": "Hide",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20032,
+  "part": "Left Leg",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20032,
+  "part": "Left Wing",
+  "part_hp": 250,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20032,
+  "part": "Neck",
+  "part_hp": 350,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20032,
+  "part": "Right Leg",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20032,
+  "part": "Right Wing",
+  "part_hp": 250,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20032,
+  "part": "Tail",
+  "part_hp": 200,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20032,
+  "part": "Torso",
+  "part_hp": 350,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20033,
+  "part": "Back",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20033,
+  "part": "Head",
+  "part_hp": 600,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20033,
+  "part": "Left Front Leg",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20033,
+  "part": "Left Hind Leg",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20033,
+  "part": "Periscope",
+  "part_hp": 300,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20033,
+  "part": "Right Front Leg",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20033,
+  "part": "Right Hind Leg",
+  "part_hp": 500,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20033,
+  "part": "Torso",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20034,
+  "part": "Back",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20034,
+  "part": "Chest",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Green"
+ },
+ {
+  "monster_id": 20034,
+  "part": "Head",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20034,
+  "part": "Hide",
+  "part_hp": 150,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20034,
+  "part": "Left Front Leg",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20034,
+  "part": "Left Hind Leg",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20034,
+  "part": "Left Wing Legs",
+  "part_hp": 1250,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20034,
+  "part": "Right Front Leg",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20034,
+  "part": "Right Hind Leg",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20034,
+  "part": "Right Wing Legs",
+  "part_hp": 1250,
+  "break_text": null,
+  "extract": "Red"
+ },
+ {
+  "monster_id": 20034,
+  "part": "Stomach",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "White"
+ },
+ {
+  "monster_id": 20034,
+  "part": "Tail",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ },
+ {
+  "monster_id": 20034,
+  "part": "Tail Tip",
+  "part_hp": null,
+  "break_text": null,
+  "extract": "Orange"
+ }
+]

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import { selectedGame, GAMES } from '$lib/stores/game'
+  import { selectedGame, GAMES } from '#lib/stores/game'
 
   let { children } = $props()
 

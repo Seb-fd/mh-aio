@@ -2,7 +2,7 @@
   import BackButton from './back-button.svelte'
   import Badge from './ui/badge.svelte'
   import FavoriteButton from './favorite-button.svelte'
-  import type { FavoriteKind } from '$lib/api'
+  import type { FavoriteKind } from '#lib/api'
   import type { ComponentProps } from 'svelte'
 
   type BadgeTone = ComponentProps<typeof Badge>['tone']
