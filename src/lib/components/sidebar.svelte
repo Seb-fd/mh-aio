@@ -13,7 +13,7 @@
   interface NavItem {
     href: string
     label: string
-    iconUrl: string
+    iconUrl?: string | null
     iconName: string
     iconColor: string
     gameOnly?: string | string[]
@@ -94,8 +94,8 @@
     {
       href: '/charms',
       label: 'Charms',
-      iconUrl: '/icons/mhfu/decorations/ItemIcon017i.png',
-      iconName: 'Attack',
+      iconUrl: '/icons/mhw/charms/charm-red.png',
+      iconName: 'Charm',
       iconColor: 'Red',
       gameOnly: ['mhp3rd', 'mhr', 'mhw', 'mhwilds'],
     },
@@ -110,8 +110,8 @@
     {
       href: '/endemic',
       label: 'Endemic Life',
-      iconUrl: '/icons/mhwilds/monsters/chatacabra.png',
-      iconName: 'Chatacabra',
+      iconUrl: '/icons/mhw/endemic-life.png',
+      iconName: 'Net',
       iconColor: 'Green',
       gameOnly: ['mhw', 'mhwilds'],
     },

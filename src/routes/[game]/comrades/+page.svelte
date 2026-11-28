@@ -142,7 +142,7 @@
   }
 </script>
 
-<div class="mx-auto w-full max-w-6xl px-4 py-6">
+<div class="max-w-6xl mx-auto">
   <div class="mb-4">
     <h1 class="text-2xl font-bold" style="color: var(--theme-text-accent);">
       {isBuddy ? 'Buddy Gear' : 'Felyne Comrades'}

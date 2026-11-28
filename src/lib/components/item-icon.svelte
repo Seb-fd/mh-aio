@@ -1,16 +1,19 @@
 <script lang="ts">
   import { Package } from '@lucide/svelte'
+  import type { Component } from 'svelte'
 
   let {
     iconUrl,
     iconName,
     iconColor,
+    Lucide,
     size = 24,
     alt = 'item icon',
   }: {
     iconUrl?: string | null
     iconName?: string | null
     iconColor?: string | null
+    Lucide?: Component
     size?: number
     alt?: string
   } = $props()
@@ -58,6 +61,23 @@
     decoding="async"
     onerror={() => (failed = true)}
   />
+{:else if Lucide}
+  <div
+    class="shrink-0 rounded-md flex items-center justify-center border border-white/10"
+    style="width: {size}px; height: {size}px; background-color: {colorCss(
+      iconColor,
+    )}22; border-color: {colorCss(iconColor)}55;"
+    role="img"
+    aria-label={iconName
+      ? iconName + (iconColor ? ` (${iconColor})` : '')
+      : (alt ?? 'section icon')}
+  >
+    <Lucide
+      size={Math.max(12, size * 0.6)}
+      style="color: {colorCss(iconColor)};"
+      aria-hidden="true"
+    />
+  </div>
 {:else if iconName}
   <div
     class="shrink-0 rounded-md flex items-center justify-center border border-white/10"

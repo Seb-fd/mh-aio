@@ -1,5 +1,6 @@
 use rusqlite::{Connection, OptionalExtension, Result};
 use serde::Deserialize;
+use std::collections::HashMap;
 
 const MHW: i32 = 1;
 const MH2G: i32 = 5;
@@ -285,6 +286,7 @@ pub fn apply_data_patches(conn: &Connection) -> Result<()> {
     run(conn, "patch_mhp3rd_phase4", patch_mhp3rd_phase4)?;
     run(conn, "patch_mhwilds_partbreak", patch_mhwilds_partbreak)?;
     run(conn, "patch_mhwilds_gather", patch_mhwilds_gather)?;
+    run(conn, "patch_mhw_charm_icons", patch_mhw_charm_icons)?;
     Ok(())
 }
 
@@ -321,6 +323,42 @@ fn patch_mhwilds_gather(conn: &Connection) -> Result<()> {
         .unwrap_or(0);
     if have > 0 {
         seed_mhwilds_gather_item_sources(conn)?;
+    }
+    record_patch(conn, NAME)
+}
+
+// MHW hunter-charm per-skill icons (generated recolors of
+// static/icons/src/charm-base.png; color follows skill1 via
+// data/charm_skill_colors.json). Fresh installs get icons from the seed
+// INSERT directly; warm boots converge here (WHERE icon_url IS NULL guard).
+fn patch_mhw_charm_icons(conn: &Connection) -> Result<()> {
+    const NAME: &str = "mhw_charm_icons";
+    if patch_applied(conn, NAME)? {
+        return Ok(());
+    }
+    let have: i64 = conn
+        .query_row(
+            "SELECT COUNT(*) FROM hunter_charms WHERE game_id = 1",
+            [],
+            |r| r.get(0),
+        )
+        .unwrap_or(0);
+    if have > 0 {
+        let map = load_charm_color_map();
+        let mut stmt = conn.prepare(
+            "SELECT id, name, skill1_name FROM hunter_charms WHERE game_id = 1 AND icon_url IS NULL",
+        )?;
+        let rows: Vec<(i32, String, Option<String>)> = stmt
+            .query_map([], |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)))?
+            .filter_map(|r| r.ok())
+            .collect();
+        for (id, name, skill1) in &rows {
+            let (icon_name, icon_color, icon_url) = charm_icon_for(&map, name, skill1.as_deref());
+            conn.execute(
+                "UPDATE hunter_charms SET icon_name = ?1, icon_color = ?2, icon_url = ?3 WHERE id = ?4",
+                rusqlite::params![icon_name, icon_color, icon_url, id],
+            )?;
+        }
     }
     record_patch(conn, NAME)
 }
@@ -2803,6 +2841,59 @@ fn decoration_skill_icon(skill: &str) -> (&'static str, &'static str) {
             }
         }
     }
+}
+
+/// Skill -> icon color for MHW hunter charms (curated 2026-11-28 from Fextra
+/// skill icons + charm renders; see plan charm-icons-recolor.md). Unlike
+/// decoration_skill_icon (MH2G abbreviations + keyword fallback), this table
+/// is explicit per MHW skill name — no guessing.
+#[derive(Deserialize, Default)]
+struct CharmColorJson {
+    #[serde(default)]
+    colors: HashMap<String, String>,
+    #[serde(default)]
+    overrides: HashMap<String, String>,
+    #[serde(default = "charm_color_fallback")]
+    _fallback: String,
+}
+
+fn charm_color_fallback() -> String {
+    "Gold".to_string()
+}
+
+fn load_charm_color_map() -> CharmColorJson {
+    let json_data = include_str!("../../data/charm_skill_colors.json");
+    serde_json::from_str(json_data).expect("charm_skill_colors.json must parse")
+}
+
+/// (icon_name, icon_color, icon_url) for one hunter charm. Overrides match
+/// charm-name stems (unique game renders that differ from the skill color);
+/// otherwise skill1's mapped color, else the Gold fallback. Never invented.
+fn charm_icon_for(
+    map: &CharmColorJson,
+    charm_name: &str,
+    skill1: Option<&str>,
+) -> (String, String, String) {
+    for (stem, color) in &map.overrides {
+        if charm_name.starts_with(stem.as_str()) {
+            let slug = color.to_lowercase().replace(' ', "");
+            return (
+                skill1.unwrap_or("Charm").to_string(),
+                color.clone(),
+                format!("/icons/mhw/charms/charm-{slug}.png"),
+            );
+        }
+    }
+    let color = skill1
+        .and_then(|s| map.colors.get(s))
+        .cloned()
+        .unwrap_or_else(|| map._fallback.clone());
+    let slug = color.to_lowercase().replace(' ', "");
+    (
+        skill1.unwrap_or("Charm").to_string(),
+        color,
+        format!("/icons/mhw/charms/charm-{slug}.png"),
+    )
 }
 
 fn monster_icon_slug(name: &str) -> String {
@@ -5488,16 +5579,20 @@ fn seed_mhw_hunter_charms(conn: &Connection) -> Result<()> {
     let json_data = include_str!("../../data/mhw_hunter_charms.json");
     let charms: Vec<HunterCharmJson> = serde_json::from_str(json_data)
         .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
+    let color_map = load_charm_color_map();
     for c in &charms {
         let s1 = c.skills.first();
         let s2 = c.skills.get(1);
+        let (icon_name, icon_color, icon_url) =
+            charm_icon_for(&color_map, &c.name, s1.map(|s| s.name.as_str()));
         conn.execute(
-            "INSERT OR IGNORE INTO hunter_charms (id, game_id, name, charm_level, rarity, previous_id, skill1_name, skill1_level, skill2_name, skill2_level)
-             VALUES (?1, 1, ?2, ?3, ?4, NULL, ?5, ?6, ?7, ?8)",
+            "INSERT OR IGNORE INTO hunter_charms (id, game_id, name, charm_level, rarity, previous_id, skill1_name, skill1_level, skill2_name, skill2_level, icon_name, icon_color, icon_url)
+             VALUES (?1, 1, ?2, ?3, ?4, NULL, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
             rusqlite::params![
                 c.id, c.name, c.level, c.rarity,
                 s1.map(|s| s.name.clone()), s1.map(|s| s.points),
                 s2.map(|s| s.name.clone()), s2.map(|s| s.points),
+                icon_name, icon_color, icon_url,
             ],
         )?;
         for m in &c.materials {

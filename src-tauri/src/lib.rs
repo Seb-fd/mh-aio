@@ -86,6 +86,8 @@ pub fn run() {
             commands::get_combinations,
             commands::get_charms,
             commands::get_hunter_charms,
+            commands::get_hunter_charm_detail,
+            commands::get_charm_detail,
             commands::get_comrade_weapons,
             commands::get_comrade_armor,
             commands::get_comrade_skills,

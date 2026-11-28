@@ -117,9 +117,13 @@
                   </span>
                 </p>
                 {#if m.upgrade_quest}<p
-                    class="text-[10px] text-emerald-300/80 mt-1 truncate inline-flex items-center gap-1"
+                    class="text-[10px] text-emerald-300/80 mt-1 flex items-center gap-1 min-w-0"
                   >
-                    <Star class="h-3 w-3 shrink-0" aria-hidden="true" />{m.upgrade_quest}
+                    <Star class="h-3 w-3 shrink-0" aria-hidden="true" /><span
+                      class="truncate min-w-0"
+                    >
+                      {m.upgrade_quest}
+                    </span>
                   </p>{/if}
               </div>
             </div>

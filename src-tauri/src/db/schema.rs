@@ -899,6 +899,12 @@ fn apply_migrations(conn: &Connection) -> Result<()> {
     // meldable jewels + per-feystone odds); crafting materials stay empty (none
     // exist upstream - jewels come from the Feystone lottery + Melder)
     add_column_if_missing(conn, "decorations", "acquisition", "TEXT")?;
+    // Hunter charm per-skill icons: generated recolors of the user-supplied
+    // charm line-art (static/icons/src/charm-base.png); color follows skill1
+    // via src-tauri/data/charm_skill_colors.json (see patch_mhw_charm_icons).
+    add_column_if_missing(conn, "hunter_charms", "icon_name", "TEXT")?;
+    add_column_if_missing(conn, "hunter_charms", "icon_color", "TEXT")?;
+    add_column_if_missing(conn, "hunter_charms", "icon_url", "TEXT")?;
     Ok(())
 }
 

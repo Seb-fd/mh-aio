@@ -208,7 +208,7 @@
               class="text-left rounded-lg min-h-[44px] w-full focus-visible:outline-none focus-visible:ring-2"
             >
               <Card variant="themed" class="p-3 cursor-pointer h-full">
-                <div class="flex items-start gap-2">
+                <div class="flex items-start gap-2 pr-10">
                   <ItemIcon
                     iconUrl={deco.icon_url}
                     iconName={deco.icon_name}

@@ -6,7 +6,6 @@
   import { normKey } from '#lib/utils/norm'
   import { fallbackLabel } from '#lib/utils/mh'
   import Card from '#lib/components/ui/card.svelte'
-  import Button from '#lib/components/ui/button.svelte'
   import FilterChip from '#lib/components/ui/filter-chip.svelte'
   import Skeleton from '#lib/components/ui/skeleton.svelte'
   import EmptyState from '#lib/components/ui/empty-state.svelte'
@@ -17,6 +16,7 @@
   import { BROWSER as browser } from 'esm-env'
   import { toolbarTarget } from '#lib/stores/toolbar'
   import { toolbarPortal } from '#lib/actions/toolbar-portal'
+  import { infiniteScroll } from '#lib/actions/infinite-scroll'
   import { captureScrollY, restoreScrollY } from '#lib/utils/scroll-restore'
   import { createQuery } from '@tanstack/svelte-query'
   import { dbCache, dbRetry, dbRetryDelay, dbErrorText } from '#lib/query'
@@ -353,7 +353,7 @@
           <div class="relative">
             <button onclick={() => open(item.id)} class="text-left rounded-lg min-h-[44px] w-full">
               <Card variant="themed" class="p-3 cursor-pointer">
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-3 pr-10">
                   <ItemIcon
                     iconUrl={item.icon_url}
                     iconName={item.icon_name}
@@ -396,14 +396,11 @@
         <p class="text-xs text-gray-400" role="status">
           Showing {visible.length} of {filtered.length}
         </p>
-        <Button
-          variant="themedPrimary"
-          size="lg"
-          class="rounded-full px-6"
-          onclick={() => (visibleCount += PAGE_SIZE)}
-        >
-          Show more ({Math.min(PAGE_SIZE, filtered.length - visible.length)} more)
-        </Button>
+        <div
+          use:infiniteScroll={() => (visibleCount += PAGE_SIZE)}
+          class="h-4"
+          aria-hidden="true"
+        ></div>
       </div>
     {:else if filtered.length > 0}
       <p class="mt-6 text-center text-xs text-gray-600" role="status">
