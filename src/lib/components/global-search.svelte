@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
-  import { selectedGame } from '$lib/stores/game'
-  import { api, type SearchResult } from '$lib/api'
+  import { selectedGame } from '#lib/stores/game'
+  import { api, type SearchResult } from '#lib/api'
   import { createQuery } from '@tanstack/svelte-query'
   import { BROWSER as browser } from 'esm-env'
   import type { Component } from 'svelte'

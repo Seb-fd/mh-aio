@@ -314,22 +314,22 @@ CREATE TABLE armor_materials (
 ### At 100% (content complete + verified)
 
 1. **Monster Hunter 2ndG / Freedom Unite** (2008) — `mh2g`, DB id 5 — spec `000-mh2g-baseline`
-   - 1244 items (1083 fully sourced + 161 upstream books/ores/fish/meats/insects/seeds/herbs/mushrooms/eggs), **15,671 `item_sources` rows**, 432 combine recipes (379 Normal + 39 Alchemy + 14 Treasure), 83 monsters (54 Large + 25 Small + 4 Giant), 1500 weapons (11 types), 2075 armor (348 sets), 610 quests, 99 skill families (214 abilities), 192 decorations, 3353 drops
+   - 1244 items (1083 fully sourced + 161 upstream books/ores/fish/meats/insects/seeds/herbs/mushrooms/eggs), **15,682 `item_sources` rows**, 432 combine recipes (379 Normal + 39 Alchemy + 14 Treasure), 83 monsters (54 Large + 25 Small + 4 Giant), 1500 weapons (11 types), 2075 armor (348 sets), 610 quests, 99 skill families (214 abilities), 192 decorations, 3379 drops
    - Item taxonomy ISO-derived (`Consumable 128 / Material 1037 / Ammo 79` + `subcategory` Charm/Husk/Coating); ordering faithful to UMD (Hunter's Notes, Smith trees, quest hubs, Book of Combos)
    - Data verified against retail UMD and event distribution file (see `docs/fidelity-report.md`)
 2. **Monster Hunter Portable 3rd** (2010) — `mhp3rd`, DB id 4 — spec `001-mhp3rd-fidelity-pass`
-   - 1065 items (Material 964 / Consumable 55 / Ammo 46; 291 descriptions — 17 EN + 274 JP), 378 quests (all carrying JP `name_original`), 60 monsters (40 Large + 20 Small), 972 weapons, 1106 armor (345 sets), 398 combines (276 Normal + 122 Alchemy), 2200 drops, 4099 item_sources, 1864 quest rewards, 50,635 charms, Comrades 92/154/52, 180 trap tools
+   - 1044 items (Material 943 / Consumable 55 / Ammo 46; 291 descriptions — 17 EN + 274 JP), 378 quests (all carrying JP `name_original`), 60 monsters (40 Large + 20 Small), 973 weapons, 1106 armor (344 sets), 263 combines (202 Normal + 61 Alchemy), 1957 drops, 3856 item_sources, 1862 quest rewards, 50,635 charms, Comrades 92/154/52, 240 trap tools
    - Sourced from `MHP3: Item List` + `www.mhp3wiki.info` via Playwright; SDD 001 fixed small-monster visibility (`get_item_sources` `source_id IS NOT NULL` guard)
 3. **Monster Hunter World: Iceborne** (2018/2019) — `mhw`, DB id 1 — specs `002` + `002b` + `009` + **`010-mhw-100`** + **`015-mhw-endemic`**
-   - 1359 items, 94 monsters (23 Small + 71 Large), 3544 weapons, 1595 armor (351 sets), 521 quests / 3675 rewards, 179 skills, 404 decorations, 5826 drops, 788 weakness rows, 721 ailment rows, 465 trap rows, 186 combines, 211 Melder recipes, 20 Mantles/Boosters, 8 Palico Gadgets + 38 levels, 317 hunter charms, 33 endemic creatures. Sources: MHWorldData + Fandom
+   - 1359 items, 94 monsters (23 Small + 71 Large), 3544 weapons, 1595 armor (351 sets), 521 quests / 4176 rewards, 179 skills, 404 decorations, 5826 drops, 788 weakness rows, 721 ailment rows, 465 trap rows, 186 combines, 211 Melder recipes, 20 Mantles/Boosters, 8 Palico Gadgets + 38 levels, 317 hunter charms, 33 endemic creatures. Sources: MHWorldData + Fandom
 4. **Monster Hunter Rise: Sunbreak** (2023) — `mhr`, DB id 2 — specs `003` + **`011-mhr-100`**
-   - 112 monsters (78 Large + 34 Small), 1668 items, 3953 weapons, 1591 armor (410 sets), 946 quests / 6426 rewards, 147 skills, 243 decorations, 6403 drops, 178 combines, 11,849 talismans, buddy gear 322/362, rampage 247 skills / 6822 links, 1120 ailment rows + part-break + 270 trap rows. Sources: Badge87 + CrimsonNynja bulk + Kiranico v16 scrape
+   - 112 monsters (78 Large + 34 Small), 1668 items, 3953 weapons, 1591 armor (410 sets), 946 quests / 7277 rewards, 147 skills, 243 decorations, 6532 drops, 178 combines, 11,849 talismans, buddy gear 322/362, rampage 247 skills / 6822 links, 1120 ailment rows + part-break + 270 trap rows. Sources: Badge87 + CrimsonNynja bulk + Kiranico v16 scrape
 
 ### Seeded beyond core
 
 5. **Monster Hunter Wilds** (2025) — `mhwilds`, DB id 3 — spec `004` + `012`–`014` (shipped)
-   - 68 monsters (34 Large + 34 Small), 773 items, 1188 weapons, 714 armor (183 sets), 179 skills, 361 decorations, 1399 drops, 120 combines, 174 quests, 76 talismans, 70 endemic creatures, 324 weakness rows. Sources: MHDB Wilds API + Fextra
-   - Documented gap: no `quest_rewards` (upstream exposes reward text, not per-item counts/probabilities)
+   - 68 monsters (34 Large + 34 Small), 773 items (Consumable 97 / Ammo 27 / Misc 20 / Material 629), 1188 weapons, 714 armor (183 sets), 202 skills, 361 decorations, 1677 drops, 324 part-break HP rows, 1638 item sources (1537 drop-derived + 101 Fextra gather), 120 combines, 174 quests, 1341 reward-text rewards, 76 talismans, 70 endemic creatures, 324 weakness rows. Sources: MHDB Wilds API + Fextra
+   - Reward-text links carry NULL rates (honest unknown); per-item counts/probabilities remain genuinely unavailable upstream
 
 ### Planned
 
@@ -359,7 +359,7 @@ CREATE TABLE armor_materials (
 
 - [x] Full MHP2G monster/weapon/armor/quest/item/skill/decor set
 - [x] monster_weaknesses + monster_drops + quest_rewards + item_combine
-- [x] **Items fully sourced** (**15,671 `item_sources` rows**: every gathering node/mining/bug/fish from `maps.json`, 5 merchants consolidated, Veggie Elder + Trenya Boat trades, Pokke Farm spots/trees, small-monster drops) — 1083/1083 covered
+- [x] **Items fully sourced** (**15,682 `item_sources` rows**: every gathering node/mining/bug/fish from `maps.json`, 5 merchants consolidated, Veggie Elder + Trenya Boat trades, Pokke Farm spots/trees, small-monster drops) — 1083/1083 covered
 - [x] **Combine recipes** 432 (379 Normal + 39 Alchemy + 14 Treasure) with `chance` + Book order (`get_combinations`, `/items/combine`, clickable `A x1 + B x1 = Result x1 • 90%`)
 - [x] **Item taxonomy ISO-derived** (`Consumable 128 / Material 1037 / Ammo 79`, `subcategory` Recovery/Buff/Food/**Charm**/Husk/Coating/Ore/Monster Material)
 - [x] Weapon upgrade paths / evolution trees
@@ -387,12 +387,12 @@ CREATE TABLE armor_materials (
 
 ### ✅ Phase 5: Multi-Game — ALL FIVE TITLES DONE
 
-- [x] MHP3rd data import + fidelity pass — 1065 items, 378 quests, 60 monsters, 972 weapons, 1106 armor, 398 combines, 2200 drops, 4099 item_sources, skills/decorations, **charms (50,635)** + comrade gear (92/154/52) + trap tools (180), weapon_skill_points — spec `001-mhp3rd-fidelity-pass` DONE
+- [x] MHP3rd data import + fidelity pass — 1044 items, 378 quests, 60 monsters, 973 weapons, 1106 armor, 263 combines, 1957 drops, 3856 item_sources, skills/decorations, **charms (50,635)** + comrade gear (92/154/52) + trap tools (240), weapon_skill_points — spec `001-mhp3rd-fidelity-pass` DONE
 - [x] MHW data import (core) — 1359 items, 94 monsters, 3544 weapons, 1595 armor, 521 quests, 179 skills, 5826 drops, 211 Melder, 20 Mantles/Boosters, 8 Palico Gadgets via MHWorldData + Fandom pipeline (`scripts/generate_mhw_*`) — specs `002-mhw-data-import` + `009-mhw-tools-melder` DONE
 - [x] MHW gaps DONE — 404 decorations, 788 weakness rows (88 monsters), ~20k derived equipment links, 911 gather rows, 179 skills + weapon_skill_points — spec `002b-mhw-gaps`
 - [x] **MHW 100% follow-up** — ailments (721) + traps (465) + set-bonus display (everywhere) + charms (317) + set-bonus stats on armor — spec `010-mhw-100` DONE
 - [x] **MHW endemic life** — 33 curated rows (8 bugs + 23 small-monster packs + 2 special), Slinger-ammo `kind` taxonomy, shared UI with Wilds — spec `015-mhw-endemic` DONE
-- [x] MHWilds data import (core) — 68 monsters (34 Large + 34 Small), 773 items, 1188 weapons, 714 armor, 179 skills, 361 decorations, 1399 drops, 120 combines via MHDB Wilds API — spec `004-mhwilds-data-import` DONE
+- [x] MHWilds data import (core) — 68 monsters (34 Large + 34 Small), 773 items (Consumable 97 / Ammo 27 / Misc 20 / Material 629), 1188 weapons, 714 armor, 202 skills, 361 decorations, 1677 drops, 120 combines via MHDB Wilds API — spec `004-mhwilds-data-import` DONE
 - [x] **Wilds quests + charms + small monsters + endemic** — 174 quests, 76 talismans, 34 small monsters, 70 endemic creatures — specs `012`–`014` DONE (shipped; no spec folders recorded)
 - [x] **MHR 100%** (Sunbreak v16 Kiranico + 3geek14/mhr-charms datamine) — 112 monsters + status/part-break/traps, 1668 items, 178 combines, 3953 weapons, 1591 armor, 946 quests, 147 skills, 243 decos, **buddy gear (322 Palico + 362 Palamute)**, **rampage (247 skills + 6822 weapon links + 26 decos)**, **talismans (11,849 generator rows)** + char browser — spec `011-mhr-100` DONE
 - [ ] Game-specific UI adaptations (Focus Mode, Wirebugs, etc. — own spec each if scoped, see `009` pattern)

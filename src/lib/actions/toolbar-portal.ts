@@ -1,5 +1,5 @@
 import type { Action } from 'svelte/action'
-import { toolbarCount } from '$lib/stores/toolbar'
+import { toolbarCount } from '#lib/stores/toolbar'
 
 /**
  * Teleports the toolbar node into the layout's fixed sub-header bar.

@@ -1,12 +1,12 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import ErrorState from '$lib/components/ui/error-state.svelte'
+  import ErrorState from '#lib/components/ui/error-state.svelte'
   import { goto } from '$app/navigation'
-  import { api, type DecorationDetail } from '$lib/api'
-  import DetailHeader from '$lib/components/detail-header.svelte'
-  import ItemIcon from '$lib/components/item-icon.svelte'
-  import Skeleton from '$lib/components/ui/skeleton.svelte'
-  import EmptyState from '$lib/components/ui/empty-state.svelte'
+  import { api, type DecorationDetail } from '#lib/api'
+  import DetailHeader from '#lib/components/detail-header.svelte'
+  import ItemIcon from '#lib/components/item-icon.svelte'
+  import Skeleton from '#lib/components/ui/skeleton.svelte'
+  import EmptyState from '#lib/components/ui/empty-state.svelte'
   import { Package, Lock, ChevronRight } from '@lucide/svelte'
 
   const id = $derived(Number(page.params.id))

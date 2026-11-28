@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import { TriangleAlert, RotateCcw } from '@lucide/svelte'
-  import { cn } from '$lib/utils/index.js'
+  import { cn } from '#lib/utils/index.js'
 
   let {
     title = 'Something went wrong',

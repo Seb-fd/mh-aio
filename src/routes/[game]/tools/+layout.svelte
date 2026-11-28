@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state'
   import { goto } from '$app/navigation'
-  import { selectedGame } from '$lib/stores/game'
+  import { selectedGame } from '#lib/stores/game'
 
   let { children } = $props()
   const game = $derived($selectedGame)

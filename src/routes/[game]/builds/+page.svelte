@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { selectedGame } from '$lib/stores/game'
+  import { selectedGame } from '#lib/stores/game'
   import {
     api,
     type Skill,
@@ -7,7 +7,7 @@
     type AssSolutionView,
     type AssQueryInput,
     type SavedBuild,
-  } from '$lib/api'
+  } from '#lib/api'
   import {
     Swords,
     Crosshair,

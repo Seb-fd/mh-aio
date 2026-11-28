@@ -1,17 +1,17 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import { selectedGame } from '$lib/stores/game'
-  import { api, type CharmView, type Skill, type HunterCharmView } from '$lib/api'
-  import { normKey } from '$lib/utils/norm'
-  import Card from '$lib/components/ui/card.svelte'
-  import Badge from '$lib/components/ui/badge.svelte'
-  import FilterChip from '$lib/components/ui/filter-chip.svelte'
-  import Skeleton from '$lib/components/ui/skeleton.svelte'
-  import EmptyState from '$lib/components/ui/empty-state.svelte'
-  import SearchField from '$lib/components/ui/search-field.svelte'
-  import MaterialList from '$lib/components/material-list.svelte'
+  import { selectedGame } from '#lib/stores/game'
+  import { api, type CharmView, type Skill, type HunterCharmView } from '#lib/api'
+  import { normKey } from '#lib/utils/norm'
+  import Card from '#lib/components/ui/card.svelte'
+  import Badge from '#lib/components/ui/badge.svelte'
+  import FilterChip from '#lib/components/ui/filter-chip.svelte'
+  import Skeleton from '#lib/components/ui/skeleton.svelte'
+  import EmptyState from '#lib/components/ui/empty-state.svelte'
+  import SearchField from '#lib/components/ui/search-field.svelte'
+  import MaterialList from '#lib/components/material-list.svelte'
   import { createQuery } from '@tanstack/svelte-query'
-  import { dbCache, dbRetry, dbRetryDelay, dbErrorText } from '$lib/query'
+  import { dbCache, dbRetry, dbRetryDelay, dbErrorText } from '#lib/query'
 
   const game = $derived($selectedGame)
   const dbId = $derived(game?.dbId)

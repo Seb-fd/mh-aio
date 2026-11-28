@@ -2,7 +2,7 @@
   import type { Snippet } from 'svelte'
   import type { HTMLAttributes } from 'svelte/elements'
   import { tv, type VariantProps } from 'tailwind-variants'
-  import { cn } from '$lib/utils/index.js'
+  import { cn } from '#lib/utils/index.js'
 
   const cardTv = tv({
     base: 'rounded-lg border bg-card text-card-foreground shadow-sm',

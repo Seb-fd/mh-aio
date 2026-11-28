@@ -1,6 +1,6 @@
-import { getQueryClient } from '$lib/query-client'
-import { api } from '$lib/api'
-import { dbCache } from '$lib/query'
+import { getQueryClient } from '#lib/query-client'
+import { api } from '#lib/api'
+import { dbCache } from '#lib/query'
 
 const SECTION_JOBS: Record<string, [key: string, run: (dbId: number) => Promise<unknown>][]> = {
   '/monsters': [['monsters', (id) => api.getMonsters(id)]],

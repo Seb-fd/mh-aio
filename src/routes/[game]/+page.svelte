@@ -1,9 +1,9 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
-  import { selectedGame } from '$lib/stores/game'
-  import { prefetchSection } from '$lib/prefetch'
-  import Card from '$lib/components/ui/card.svelte'
-  import ItemIcon from '$lib/components/item-icon.svelte'
+  import { selectedGame } from '#lib/stores/game'
+  import { prefetchSection } from '#lib/prefetch'
+  import Card from '#lib/components/ui/card.svelte'
+  import ItemIcon from '#lib/components/item-icon.svelte'
 
   const game = $derived($selectedGame)
 
@@ -115,7 +115,7 @@
     {
       href: '/endemic',
       label: 'Endemic Life',
-      iconUrl: '/icons/mhw/monsters/Chatacabra.png',
+      iconUrl: '/icons/mhwilds/monsters/chatacabra.png',
       iconName: 'Chatacabra',
       iconColor: 'Green',
       desc: 'Endemic creatures and slinger ammo',

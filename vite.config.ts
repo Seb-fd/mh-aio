@@ -13,9 +13,6 @@ export default defineConfig({
         fallback: 'index.html',
       }),
       preprocess: vitePreprocess(),
-      // `$lib` was removed as a built-in in SvelteKit 3; re-add it explicitly
-      // (deprecated `alias` API, still honored) to avoid renaming ~400 imports.
-      alias: { $lib: 'src/lib' },
     }),
   ],
   clearScreen: false,

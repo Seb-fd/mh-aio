@@ -1,14 +1,14 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import ErrorState from '$lib/components/ui/error-state.svelte'
+  import ErrorState from '#lib/components/ui/error-state.svelte'
   import { goto } from '$app/navigation'
-  import { selectedGame } from '$lib/stores/game'
-  import { api, type WeaponDetail, type Weapon } from '$lib/api'
-  import DetailHeader from '$lib/components/detail-header.svelte'
-  import ItemIcon from '$lib/components/item-icon.svelte'
-  import MaterialList from '$lib/components/material-list.svelte'
-  import Skeleton from '$lib/components/ui/skeleton.svelte'
-  import EmptyState from '$lib/components/ui/empty-state.svelte'
+  import { selectedGame } from '#lib/stores/game'
+  import { api, type WeaponDetail, type Weapon } from '#lib/api'
+  import DetailHeader from '#lib/components/detail-header.svelte'
+  import ItemIcon from '#lib/components/item-icon.svelte'
+  import MaterialList from '#lib/components/material-list.svelte'
+  import Skeleton from '#lib/components/ui/skeleton.svelte'
+  import EmptyState from '#lib/components/ui/empty-state.svelte'
   import {
     elementColor,
     sharpnessValues,
@@ -16,7 +16,7 @@
     SHARP_LABELS,
     parseUpgradeParent,
     buildWeaponForest,
-  } from '$lib/utils/mh'
+  } from '#lib/utils/mh'
   import { Hammer, ArrowUp, CornerDownRight } from '@lucide/svelte'
 
   const id = $derived(Number(page.params.id))
@@ -118,7 +118,7 @@
 
   const isUpgrade = $derived(parentName != null)
 
-  // Helpers now from $lib/utils/mh (DRY)
+  // Helpers now from #lib/utils/mh (DRY)
   const sharpnessSegments = sharpnessValues
   const sharpTotal = $derived(sharpnessSegments(weapon?.sharpness).reduce((a, b) => a + b, 0))
   const sharpA11y = $derived(

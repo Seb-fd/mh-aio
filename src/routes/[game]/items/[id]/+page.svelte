@@ -1,15 +1,15 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import ErrorState from '$lib/components/ui/error-state.svelte'
+  import ErrorState from '#lib/components/ui/error-state.svelte'
   import { goto } from '$app/navigation'
-  import { api, type ItemDetail } from '$lib/api'
-  import DetailHeader from '$lib/components/detail-header.svelte'
-  import DropTable from '$lib/components/drop-table.svelte'
-  import ItemIcon from '$lib/components/item-icon.svelte'
-  import Skeleton from '$lib/components/ui/skeleton.svelte'
-  import EmptyState from '$lib/components/ui/empty-state.svelte'
-  import { fallbackLabel } from '$lib/utils/mh'
-  import { selectedGame } from '$lib/stores/game'
+  import { api, type ItemDetail } from '#lib/api'
+  import DetailHeader from '#lib/components/detail-header.svelte'
+  import DropTable from '#lib/components/drop-table.svelte'
+  import ItemIcon from '#lib/components/item-icon.svelte'
+  import Skeleton from '#lib/components/ui/skeleton.svelte'
+  import EmptyState from '#lib/components/ui/empty-state.svelte'
+  import { fallbackLabel } from '#lib/utils/mh'
+  import { selectedGame } from '#lib/stores/game'
 
   const id = $derived(Number(page.params.id))
   const game = $derived($selectedGame)

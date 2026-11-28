@@ -4700,10 +4700,12 @@ mod tests {
     }
 
     #[test]
-    fn quest_gaps_wilds_rewards_empty_and_mhr_category() {
-        // Wilds quest_rewards: 0 rows by design (Fextra exposes reward text,
-        // not per-item counts; possible_reward_item_ids is empty). Reward
-        // text is preserved as quests.description instead of fabricating rows.
+    fn quest_gaps_wilds_rewards_text_linked_and_mhr_category() {
+        // Phase 1: Wilds quest_rewards come from Fextra reward text
+        // (scripts/parse_mhwilds_quest_rewards.py, greedy longest-match).
+        // NO quantities/probabilities are fabricated: every row is NULL/NULL
+        // with condition 'reward text'. 1341 rows / 109 quests; the rest have
+        // TBD/prose/star-only text with nothing linkable (correctly empty).
         // MHR categories: fresh seeds + patch_quest_category_backfill fill
         // from hub; MH2G/MHP3rd keep category NULL by design (hub is canonical).
         let c = conn();
@@ -4712,7 +4714,25 @@ mod tests {
             count(
                 "SELECT COUNT(*) FROM quest_rewards WHERE quest_id IN (SELECT id FROM quests WHERE game_id = 3)"
             ),
+            1341
+        );
+        assert_eq!(
+            count(
+                "SELECT COUNT(DISTINCT quest_id) FROM quest_rewards WHERE quest_id IN (SELECT id FROM quests WHERE game_id = 3)"
+            ),
+            109
+        );
+        assert_eq!(
+            count(
+                "SELECT COUNT(*) FROM quest_rewards WHERE quest_id IN (SELECT id FROM quests WHERE game_id = 3) AND (quantity IS NOT NULL OR probability IS NOT NULL OR condition IS NULL OR condition <> 'reward text')"
+            ),
             0
+        );
+        // Spot: Chatacabra Scale linked with honest NULL rates.
+        assert!(
+            count(
+                "SELECT COUNT(*) FROM quest_rewards qr JOIN items i ON i.id = qr.item_id WHERE qr.quest_id IN (SELECT id FROM quests WHERE game_id = 3) AND i.name = 'Chatacabra Scale' AND qr.quantity IS NULL AND qr.probability IS NULL AND qr.condition = 'reward text'"
+            ) > 0
         );
         assert!(
             count(
@@ -4730,6 +4750,462 @@ mod tests {
         assert_eq!(
             count("SELECT COUNT(*) FROM quests WHERE game_id = 5 AND (hub IS NULL OR hub = '')"),
             0
+        );
+    }
+
+    #[test]
+    fn na_registry_by_design() {
+        // Phase 0 (spec 016-na-registry): every zero below is a verified
+        // by-design N/A (no upstream system exists for that game), not a
+        // seed bug. Each carries a `> 0` positive control for the home
+        // game(s). Pending-investigation cells (weapon_coatings /
+        // monster_part_break / weapon_skill_points beyond their seeded
+        // games, Wilds item taxonomy, icon/description backfills) are
+        // deliberately NOT pinned here — see plan Phases 1-4.
+        let c = conn();
+        let count = |sql: &str| -> i64 { c.query_row(sql, [], |r| r.get(0)).unwrap() };
+        // Single-system tables: rows only in their home game.
+        assert_eq!(
+            count("SELECT COUNT(*) FROM melder_recipes WHERE game_id <> 1"),
+            0
+        );
+        assert!(count("SELECT COUNT(*) FROM melder_recipes WHERE game_id = 1") > 0);
+        assert_eq!(
+            count("SELECT COUNT(*) FROM weapon_rampage WHERE weapon_id IN (SELECT id FROM weapons WHERE game_id <> 2)"),
+            0
+        );
+        assert!(count("SELECT COUNT(*) FROM weapon_rampage WHERE weapon_id IN (SELECT id FROM weapons WHERE game_id = 2)") > 0);
+        assert_eq!(
+            count("SELECT COUNT(*) FROM hunter_charm_materials WHERE charm_id IN (SELECT id FROM hunter_charms WHERE game_id <> 1)"),
+            0
+        );
+        assert!(count("SELECT COUNT(*) FROM hunter_charm_materials WHERE charm_id IN (SELECT id FROM hunter_charms WHERE game_id = 1)") > 0);
+        assert_eq!(
+            count("SELECT COUNT(*) FROM mhw_mantles WHERE game_id <> 1"),
+            0
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM palico_gadgets WHERE game_id <> 1"),
+            0
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM buddy_weapons WHERE game_id <> 2"),
+            0
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM buddy_armor WHERE game_id <> 2"),
+            0
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM rampage_skills WHERE game_id <> 2"),
+            0
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM rampage_decorations WHERE game_id <> 2"),
+            0
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM comrade_weapons WHERE game_id <> 4"),
+            0
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM comrade_armor WHERE game_id <> 4"),
+            0
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM comrade_skills WHERE game_id <> 4"),
+            0
+        );
+        assert!(count("SELECT COUNT(*) FROM buddy_weapons WHERE game_id = 2") > 0);
+        assert!(count("SELECT COUNT(*) FROM comrade_weapons WHERE game_id = 4") > 0);
+        // Charms: mh2g has no charm/talisman system; mhw uses hunter_charms.
+        assert_eq!(
+            count("SELECT COUNT(*) FROM charms WHERE game_id IN (1, 5)"),
+            0
+        );
+        assert!(count("SELECT COUNT(*) FROM charms WHERE game_id = 4") > 0);
+        assert_eq!(
+            count("SELECT COUNT(*) FROM charm_skills WHERE charm_id IN (SELECT id FROM charms WHERE game_id IN (1, 5))"),
+            0
+        );
+        // Endemic life: only mhw + mhwilds seed it (no mechanic upstream for
+        // mhr/mhp3rd/mh2g; MHW rows are a curated cross-category view).
+        assert_eq!(
+            count("SELECT COUNT(*) FROM endemic_life WHERE game_id IN (2, 4, 5)"),
+            0
+        );
+        assert!(count("SELECT COUNT(*) FROM endemic_life WHERE game_id IN (1, 3)") > 0);
+        // Decoration materials: none upstream for mhw (feystone/melder only)
+        // or mhwilds; acquisition text is shown instead.
+        assert_eq!(
+            count("SELECT COUNT(*) FROM decoration_materials WHERE decoration_id IN (SELECT id FROM decorations WHERE game_id IN (1, 3))"),
+            0
+        );
+        assert!(count("SELECT COUNT(*) FROM decoration_materials WHERE decoration_id IN (SELECT id FROM decorations WHERE game_id = 2)") > 0);
+        // Wilds quest rewards (Phase 1): Fextra reward-text links exist with
+        // NULL qty/prob (honest unknown) — pinned in full by
+        // quest_gaps_wilds_rewards_text_linked_and_mhr_category. No per-item
+        // Kiranico-style rows exist upstream.
+        assert!(
+            count("SELECT COUNT(*) FROM quest_rewards WHERE quest_id IN (SELECT id FROM quests WHERE game_id = 3)")
+                > 0
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM quest_rewards WHERE quest_id IN (SELECT id FROM quests WHERE game_id = 3) AND (quantity IS NOT NULL OR probability IS NOT NULL OR condition IS NULL OR condition <> 'reward text')"),
+            0
+        );
+        // Quest category: NULL everywhere for mhp3rd/mh2g by design (hub is
+        // the canonical grouping; the UI renders a flat hub level).
+        assert_eq!(
+            count("SELECT COUNT(*) FROM quests WHERE game_id = 4 AND category IS NOT NULL"),
+            0
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM quests WHERE game_id = 5 AND category IS NOT NULL"),
+            0
+        );
+        // Combine types: Normal everywhere; Alchemy only mhp3rd/mh2g;
+        // Treasure only mh2g (Book of Combos + Alchemy Guide model).
+        assert!(count("SELECT COUNT(*) FROM item_combine ic JOIN items i ON i.id = ic.result_item_id WHERE i.game_id = 1 AND ic.combine_type = 'normal'") > 0);
+        assert_eq!(count("SELECT COUNT(*) FROM item_combine ic JOIN items i ON i.id = ic.result_item_id WHERE i.game_id IN (1, 2, 3) AND ic.combine_type <> 'normal'"), 0);
+        assert_eq!(count("SELECT COUNT(*) FROM item_combine ic JOIN items i ON i.id = ic.result_item_id WHERE i.game_id = 5 AND ic.combine_type <> 'treasure' AND ic.combine_type <> 'normal' AND ic.combine_type <> 'alchemy'"), 0);
+        assert!(count("SELECT COUNT(*) FROM item_combine ic JOIN items i ON i.id = ic.result_item_id WHERE i.game_id = 5 AND ic.combine_type = 'treasure'") > 0);
+    }
+
+    #[test]
+    fn mhwilds_phase1_topup() {
+        // Phase 1 (Wilds top-ups): MHW-verbatim item taxonomy
+        // (scripts/curate_mhwilds_taxonomy.py) + Fextra reward-text links
+        // (scripts/parse_mhwilds_quest_rewards.py). Counts bank the committed
+        // JSONs; spot checks prove the semantics (usable vs material).
+        let c = conn();
+        let count = |sql: &str| -> i64 { c.query_row(sql, [], |r| r.get(0)).unwrap() };
+        let g3 = |sql: &str| -> i64 {
+            c.query_row(
+                &format!("SELECT COUNT(*) FROM items WHERE game_id = 3 AND ({sql})"),
+                [],
+                |r| r.get(0),
+            )
+            .unwrap()
+        };
+        // Taxonomy: 212 curated rows (193 MHW-exact + 13 EZ-strip + 6 rule);
+        // 561 stay Material. Category totals bank the JSON.
+        assert_eq!(g3("category = 'Consumable'"), 97);
+        assert_eq!(g3("category = 'Ammo'"), 27);
+        assert_eq!(g3("category NOT IN ('Material')"), 97 + 27 + 20);
+        assert_eq!(g3("category = 'Material'"), 629);
+        // Spots: usable vs material semantics.
+        for (name, cat) in [
+            ("Potion", "Consumable"),
+            ("Normal Ammo", "Ammo"),
+            ("Power Coating", "Ammo"),
+            ("Fishing Rod", "Material"),
+            ("Chatacabra Scale", "Material"),
+        ] {
+            let got: String = c
+                .query_row(
+                    "SELECT category FROM items WHERE game_id = 3 AND name = ?1",
+                    [name],
+                    |r| r.get(0),
+                )
+                .unwrap();
+            assert_eq!(got, cat, "taxonomy of {name}");
+        }
+        let sub: Option<String> = c
+            .query_row(
+                "SELECT subcategory FROM items WHERE game_id = 3 AND name = 'Power Coating'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(sub.as_deref(), Some("Bottle"));
+        // Rewards covered by quest_gaps_wilds_rewards_text_linked_and_mhr_category;
+        // here: every linked quest actually resolves its items (no orphans).
+        assert_eq!(
+            count("SELECT COUNT(*) FROM quest_rewards qr WHERE qr.quest_id IN (SELECT id FROM quests WHERE game_id = 3) AND NOT EXISTS (SELECT 1 FROM items i WHERE i.id = qr.item_id)"),
+            0
+        );
+        // Warm-boot convergence: reset to the pre-patch state, re-run all
+        // patches, and prove the same end state lands (upgrade path).
+        c.execute(
+            "UPDATE items SET category = 'Material', subcategory = NULL WHERE game_id = 3",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "DELETE FROM quest_rewards WHERE quest_id IN (SELECT id FROM quests WHERE game_id = 3)",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "DELETE FROM data_patches WHERE name = 'mhwilds_phase1_topup'",
+            [],
+        )
+        .unwrap();
+        crate::db::seed::apply_data_patches(&c).expect("patches must re-apply cleanly");
+        assert_eq!(g3("category = 'Consumable'"), 97);
+        assert_eq!(g3("category = 'Ammo'"), 27);
+        assert_eq!(
+            count("SELECT COUNT(*) FROM quest_rewards WHERE quest_id IN (SELECT id FROM quests WHERE game_id = 3)"),
+            1341
+        );
+    }
+
+    #[test]
+    fn mhr_phase2_descriptions() {
+        // Phase 2 (MHR gap closure): deterministic stat summaries for all
+        // Rise weapons + armor (scripts/generate_mhr_descriptions.py, MHW 010
+        // template — Kiranico has no Rise gear flavor text, so nothing is
+        // hallucinated). Fresh installs get them from the seed INSERTs;
+        // upgraded installs converge via the COALESCE backfills (same
+        // pattern as the Game8 tree rebuild).
+        let c = conn();
+        let count = |sql: &str| -> i64 { c.query_row(sql, [], |r| r.get(0)).unwrap() };
+        assert_eq!(
+            count("SELECT COUNT(*) FROM weapons WHERE game_id = 2"),
+            3953
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM weapons WHERE game_id = 2 AND (description IS NULL OR description = '')"),
+            0
+        );
+        assert_eq!(count("SELECT COUNT(*) FROM armor WHERE game_id = 2"), 1591);
+        assert_eq!(
+            count("SELECT COUNT(*) FROM armor WHERE game_id = 2 AND (description IS NULL OR description = '')"),
+            0
+        );
+        // Spot-check the generated summary shape (MHW template).
+        let wdesc: String = c
+            .query_row(
+                "SELECT description FROM weapons WHERE game_id = 2 AND name = 'Defender Great Sword I'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert!(
+            wdesc.starts_with("Rarity 1 Great Sword with 110 attack."),
+            "unexpected: {wdesc}"
+        );
+        assert!(
+            wdesc.contains("Max sharpness: green 6."),
+            "unexpected: {wdesc}"
+        );
+        let adesc: String = c
+            .query_row(
+                "SELECT description FROM armor WHERE game_id = 2 AND name = 'Aelucanth Brachia'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert!(
+            adesc.starts_with(
+                "Low rank head armor from the Aelucanth Brachia set with 24 defense (max 24)."
+            ),
+            "unexpected: {adesc}"
+        );
+        // Warm-boot convergence: blank a sample, re-run patches, prove refill.
+        c.execute(
+            "UPDATE weapons SET description = NULL WHERE game_id = 2 AND id IN (SELECT id FROM weapons WHERE game_id = 2 LIMIT 100)",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "UPDATE armor SET description = '' WHERE game_id = 2 AND id IN (SELECT id FROM armor WHERE game_id = 2 LIMIT 50)",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "DELETE FROM data_patches WHERE name = 'mhr_phase2_descriptions'",
+            [],
+        )
+        .unwrap();
+        crate::db::seed::apply_data_patches(&c).expect("patches must re-apply cleanly");
+        assert_eq!(
+            count("SELECT COUNT(*) FROM weapons WHERE game_id = 2 AND (description IS NULL OR description = '')"),
+            0
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM armor WHERE game_id = 2 AND (description IS NULL OR description = '')"),
+            0
+        );
+    }
+
+    #[test]
+    fn mh2g_mhp3rd_coatings_skills_icons_phase4() {
+        // Phase 4 (cross-game): coatings exist only for MHW (only upstream
+        // with per-bow data: mhw_bow_coatings.json, 1428 rows); upstream
+        // weapons for games 2/4/5 carry zero skill strings, so zero
+        // weapon_skill_points rows is complete, not a gap (mhw has 638
+        // special-skill weapons, mhwilds MHDB skill fields). MHP3rd armor
+        // descriptions generated (Phase 4); every other gear/monster
+        // description was already complete and is banked here.
+        let c = conn();
+        let count = |sql: &str| -> i64 { c.query_row(sql, [], |r| r.get(0)).unwrap() };
+        assert_eq!(
+            count("SELECT COUNT(*) FROM weapon_coatings WHERE weapon_id IN (SELECT id FROM weapons WHERE game_id <> 1)"),
+            0
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM weapon_coatings WHERE weapon_id IN (SELECT id FROM weapons WHERE game_id = 1)"),
+            1428
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM weapons WHERE game_id IN (2, 4, 5) AND skills IS NOT NULL AND skills <> ''"),
+            0
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM weapon_skill_points WHERE weapon_id IN (SELECT id FROM weapons WHERE game_id IN (2, 4, 5))"),
+            0
+        );
+        assert!(count("SELECT COUNT(*) FROM weapon_skill_points WHERE weapon_id IN (SELECT id FROM weapons WHERE game_id = 1)") > 0);
+        assert!(count("SELECT COUNT(*) FROM weapon_skill_points WHERE weapon_id IN (SELECT id FROM weapons WHERE game_id = 3)") > 0);
+        // MHP3rd armor descriptions (Phase 4 generator): 1106/1106 filled.
+        assert_eq!(count("SELECT COUNT(*) FROM armor WHERE game_id = 4"), 1106);
+        assert_eq!(
+            count("SELECT COUNT(*) FROM armor WHERE game_id = 4 AND (description IS NULL OR description = '')"),
+            0
+        );
+        let ades: String = c
+            .query_row(
+                "SELECT description FROM armor WHERE game_id = 4 AND name = 'Yukumo Hat'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert!(
+            ades.starts_with("Low rank head armor from the Yukumo set with 1 defense (max 21)."),
+            "unexpected: {ades}"
+        );
+        // Already-complete gear/monster descriptions (regression pins).
+        for (g, table, n) in [
+            (2, "weapons", 3953),
+            (2, "armor", 1591),
+            (5, "weapons", 1500),
+            (5, "armor", 2075),
+            (4, "weapons", 973),
+            (3, "weapons", 1188),
+            (3, "armor", 714),
+        ] {
+            let total: i64 = c
+                .query_row(
+                    &format!("SELECT COUNT(*) FROM {table} WHERE game_id = {g}"),
+                    [],
+                    |r| r.get(0),
+                )
+                .unwrap();
+            assert_eq!(total, n, "{table} game {g} total");
+            assert_eq!(
+                count(&format!("SELECT COUNT(*) FROM {table} WHERE game_id = {g} AND (description IS NULL OR description = '')")),
+                0,
+                "{table} game {g} undescribed"
+            );
+        }
+        for g in [1, 2, 3, 4, 5] {
+            assert_eq!(
+                count(&format!("SELECT COUNT(*) FROM monsters WHERE game_id = {g} AND (description IS NULL OR description = '')")),
+                0,
+                "monsters game {g} undescribed"
+            );
+        }
+        // Warm-boot convergence for the phase-4 patch.
+        c.execute(
+            "UPDATE armor SET description = NULL WHERE game_id = 4 AND id IN (SELECT id FROM armor WHERE game_id = 4 LIMIT 50)",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "DELETE FROM data_patches WHERE name = 'mhp3rd_phase4_descriptions'",
+            [],
+        )
+        .unwrap();
+        crate::db::seed::apply_data_patches(&c).expect("patches must re-apply cleanly");
+        assert_eq!(
+            count("SELECT COUNT(*) FROM armor WHERE game_id = 4 AND (description IS NULL OR description = '')"),
+            0
+        );
+    }
+
+    #[test]
+    fn mh2g_mhp3rd_mhw_phase3_gaps() {
+        // Phase 3 (deep gaps, verified N/A): MHP3rd subspecies-High drops
+        // (mhp3wiki login walls; Fandom same-game list carries no
+        // method/rank/rate; no ISO/network here) are absent for exactly 4
+        // monsters; MHW stagger proxy lives in weaknesses.stagger_hp (317),
+        // not monster_part_break (MHR-only table); MHR anomaly quests ship
+        // as the 57-row mystery hub (qurious crafting itself is procedural).
+        let c = conn();
+        let count = |sql: &str| -> i64 { c.query_row(sql, [], |r| r.get(0)).unwrap() };
+        let no_high: Vec<i32> = {
+            let mut stmt = c
+                .prepare(
+                    "SELECT m.id FROM monsters m WHERE m.game_id = 4 AND NOT EXISTS (SELECT 1 FROM monster_drops d WHERE d.monster_id = m.id AND d.rank = 'High') ORDER BY m.id",
+                )
+                .unwrap();
+            stmt.query_map([], |r| r.get(0))
+                .unwrap()
+                .map(|r| r.unwrap())
+                .collect()
+        };
+        assert_eq!(no_high, vec![10026, 10032, 10046, 10053]);
+        // Event/special tickets: every quest has rewards; ticket rows exist.
+        assert_eq!(
+            count("SELECT COUNT(*) FROM (SELECT id FROM quests WHERE game_id = 4 EXCEPT SELECT DISTINCT quest_id FROM quest_rewards)"),
+            0
+        );
+        assert!(
+            count("SELECT COUNT(*) FROM quest_rewards qr JOIN items i ON i.id = qr.item_id WHERE qr.quest_id IN (SELECT id FROM quests WHERE game_id = 4) AND i.name LIKE '%Ticket%'")
+                > 0
+        );
+        // MHW stagger proxy storage: weaknesses.stagger_hp, not part_break.
+        assert_eq!(
+            count("SELECT COUNT(*) FROM monster_weaknesses WHERE monster_id IN (SELECT id FROM monsters WHERE game_id = 1) AND stagger_hp IS NOT NULL"),
+            317
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM monster_part_break WHERE monster_id IN (SELECT id FROM monsters WHERE game_id = 1)"),
+            0
+        );
+        // MHR anomaly roster ships as hub='mystery' quests (qurious crafting
+        // itself has no table: per-weapon rolled augments, unbounded).
+        assert_eq!(
+            count("SELECT COUNT(*) FROM quests WHERE game_id = 2 AND hub = 'mystery'"),
+            57
+        );
+    }
+
+    #[test]
+    fn icon_urls_resolve_to_static_files() {
+        // Phase 4 (icon parity): every icon_url stored for monsters, items,
+        // weapons and armor must resolve to a file under static/ (SvelteKit
+        // serves static/ at /). Caught 7 dangling MH2G refs (3 stand-in Grey
+        // files added under static/icons/mhfu) and 1 wrong sidebar/hub icon
+        // (mhw/Chatacabra.png -> mhwilds/chatacabra.png).
+        let c = conn();
+        let mut stmt = c
+            .prepare(
+                "SELECT DISTINCT icon_url FROM (SELECT icon_url FROM monsters UNION ALL SELECT icon_url FROM items UNION ALL SELECT icon_url FROM weapons UNION ALL SELECT icon_url FROM armor) WHERE icon_url IS NOT NULL AND icon_url <> ''",
+            )
+            .unwrap();
+        let urls: Vec<String> = stmt
+            .query_map([], |r| r.get(0))
+            .unwrap()
+            .map(|r| r.unwrap())
+            .collect();
+        assert!(!urls.is_empty());
+        let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("..")
+            .join("static");
+        let mut missing: Vec<String> = Vec::new();
+        for u in &urls {
+            let rel = u.trim_start_matches('/').split('?').next().unwrap_or("");
+            if !root.join(rel).exists() {
+                missing.push(u.clone());
+            }
+        }
+        assert!(
+            missing.is_empty(),
+            "dangling icon_url refs: {:?}",
+            &missing[..missing.len().min(10)]
         );
     }
 
@@ -4921,6 +5397,104 @@ mod tests {
         assert!(
             nonrecip.is_empty(),
             "Wilds branches must reciprocate: {nonrecip:?}"
+        );
+    }
+
+    #[test]
+    fn mhwilds_partbreak_from_mhdb_health() {
+        // R1: Wilds part-break HP from wilds.mhdb.io parts[].health
+        // (324 unique rows: 263 with HP + 61 hitzone-only NULL; 34 larges;
+        // raw API has 340 with 16 exact (part, hp) dupes collapsed by
+        // uq_monster_part_break).
+        // Warm-boot convergence via patch_mhwilds_partbreak.
+        let c = conn();
+        let count = |sql: &str| -> i64 { c.query_row(sql, [], |r| r.get(0)).unwrap() };
+        assert_eq!(
+            count("SELECT COUNT(*) FROM monster_part_break WHERE monster_id IN (SELECT id FROM monsters WHERE game_id = 3)"),
+            324
+        );
+        assert_eq!(
+            count("SELECT COUNT(*) FROM monster_part_break WHERE monster_id IN (SELECT id FROM monsters WHERE game_id = 3) AND part_hp IS NOT NULL"),
+            263
+        );
+        // Every large has at least one HP row; extract colors present.
+        assert_eq!(
+            count("SELECT COUNT(*) FROM (SELECT id FROM monsters WHERE game_id = 3 AND size = 'Large' EXCEPT SELECT DISTINCT monster_id FROM monster_part_break WHERE part_hp IS NOT NULL)"),
+            0
+        );
+        assert!(
+            count("SELECT COUNT(*) FROM monster_part_break WHERE monster_id IN (SELECT id FROM monsters WHERE game_id = 3) AND extract IS NOT NULL") > 200
+        );
+        // Detail wiring: Arkveld shows part_break.
+        let ark: i32 = c
+            .query_row(
+                "SELECT id FROM monsters WHERE game_id = 3 AND name = 'Arkveld'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        let detail = get_monster_detail(&c, ark)
+            .unwrap()
+            .expect("arkveld detail");
+        assert!(!detail.part_break.is_empty());
+        assert!(detail.part_break.iter().any(|b| b.part_hp.is_some()));
+        // Warm-boot: clear + re-patch converges.
+        c.execute(
+            "DELETE FROM monster_part_break WHERE monster_id IN (SELECT id FROM monsters WHERE game_id = 3)",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "DELETE FROM data_patches WHERE name = 'mhwilds_partbreak'",
+            [],
+        )
+        .unwrap();
+        crate::db::seed::apply_data_patches(&c).expect("patches must re-apply cleanly");
+        assert_eq!(
+            count("SELECT COUNT(*) FROM monster_part_break WHERE monster_id IN (SELECT id FROM monsters WHERE game_id = 3)"),
+            324
+        );
+    }
+
+    #[test]
+    fn mhwilds_gather_from_fextra_locations() {
+        // R2: gather locations from Fextra item pages (773 probed, 670 exist,
+        // 103 missing upstream, 101 gather rows across 5 maps).
+        // Warm-boot convergence via patch_mhwilds_gather.
+        let c = conn();
+        let count = |sql: &str| -> i64 { c.query_row(sql, [], |r| r.get(0)).unwrap() };
+        assert_eq!(
+            count("SELECT COUNT(*) FROM item_sources WHERE item_id IN (SELECT id FROM items WHERE game_id = 3) AND source_type = 'gather'"),
+            101
+        );
+        // All 5 maps represented; Herb present in all 5.
+        assert_eq!(
+            count("SELECT COUNT(DISTINCT location) FROM item_sources WHERE item_id IN (SELECT id FROM items WHERE game_id = 3) AND source_type = 'gather'"),
+            5
+        );
+        let herb: i32 = c
+            .query_row(
+                "SELECT id FROM items WHERE game_id = 3 AND name = 'Herb'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(
+            count(&format!("SELECT COUNT(*) FROM item_sources WHERE item_id = {herb} AND source_type = 'gather'")),
+            5
+        );
+        // Warm-boot: clear + re-patch converges.
+        c.execute(
+            "DELETE FROM item_sources WHERE item_id IN (SELECT id FROM items WHERE game_id = 3) AND source_type = 'gather'",
+            [],
+        )
+        .unwrap();
+        c.execute("DELETE FROM data_patches WHERE name = 'mhwilds_gather'", [])
+            .unwrap();
+        crate::db::seed::apply_data_patches(&c).expect("patches must re-apply cleanly");
+        assert_eq!(
+            count("SELECT COUNT(*) FROM item_sources WHERE item_id IN (SELECT id FROM items WHERE game_id = 3) AND source_type = 'gather'"),
+            101
         );
     }
 

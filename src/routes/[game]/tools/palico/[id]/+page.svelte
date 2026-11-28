@@ -1,11 +1,11 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import ErrorState from '$lib/components/ui/error-state.svelte'
-  import { api, type PalicoGadgetDetail } from '$lib/api'
-  import DetailHeader from '$lib/components/detail-header.svelte'
-  import ItemIcon from '$lib/components/item-icon.svelte'
-  import Skeleton from '$lib/components/ui/skeleton.svelte'
-  import EmptyState from '$lib/components/ui/empty-state.svelte'
+  import ErrorState from '#lib/components/ui/error-state.svelte'
+  import { api, type PalicoGadgetDetail } from '#lib/api'
+  import DetailHeader from '#lib/components/detail-header.svelte'
+  import ItemIcon from '#lib/components/item-icon.svelte'
+  import Skeleton from '#lib/components/ui/skeleton.svelte'
+  import EmptyState from '#lib/components/ui/empty-state.svelte'
   import { Lock } from '@lucide/svelte'
   const id = $derived(Number(page.params.id))
   let gadget = $state<PalicoGadgetDetail | null>(null)

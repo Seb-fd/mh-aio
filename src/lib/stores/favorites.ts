@@ -1,5 +1,5 @@
 import { writable, derived, type Readable } from 'svelte/store'
-import { api, type Favorite, type FavoriteKind } from '$lib/api'
+import { api, type Favorite, type FavoriteKind } from '#lib/api'
 
 function favKey(kind: FavoriteKind, id: number): string {
   return `${kind}:${id}`
