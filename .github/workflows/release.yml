@@ -75,16 +75,18 @@ jobs:
           releaseBody: |
             Offline Monster Hunter encyclopedia for **5 titles**, all fully seeded.
 
-            **New in 0.2.0**
+            **New in 0.3.0**
 
-            - **MHW + Iceborne Endemic Life** — 33 curated creatures sharing the Wilds browser
-            - **MH Wilds quests, charms, small monsters + endemic** — 174 quests, 76 talismans, 34 small monsters, 70 endemic rows
-            - **MHR + Sunbreak to 100%** — status ailments, part-break, traps, buddy gear, rampage, 11,849 talismans
-            - **MHW + Iceborne to 100%** — 721 ailments, 465 traps, 317 hunter charms, set-bonus skill2, deco acquisition
-            - **MHP3rd completeness** — 50,635 excavated charms with skill search, Comrades gear, trap tools
-            - **MH2G gap completion** — drops, weaknesses, items, quests, gear
-            - New `charms` / `comrades` / `tools` / `endemic` sections
-            - `docs/data-coverage.md` — generated per-table × per-game row counts
+            - **Verified 100% data completeness** — N/A-by-design registry, Wilds taxonomy +
+              reward-text links, MHR + P3rd descriptions, High-gap and ticket pins
+            - **Wilds part-break HP (324 rows) + gather sources (101 rows)**
+            - **Charm trees** — collapsible MHW/Wilds families (all 76 Wilds talismans, no gate)
+              + new `charms/[id]` detail pages with Forge/Upgrade materials
+            - **Skill-colored charm icons** — 121-skill color map, 11 recolors generated from
+              user-supplied line art
+            - **Tray icon** (Show/Quit), **infinite scroll** lists, missing
+              charge-blade/insect-glaive type icons fixed
+            - SvelteKit 3 + Vite 8 + TS 6; `npm audit` clean
 
             **Fixed**
 

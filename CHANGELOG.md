@@ -10,6 +10,51 @@ per-table × per-game matrix.
 
 Nothing yet.
 
+## [0.3.0] — 2026-12-01
+
+Everything since 0.2.0 (PRs #1–#4): verified 100% data completeness with zero gaps,
+toolchain upgrade, Wilds top-ups, tray icon, and the charms/UI batch.
+
+### Added
+
+- **Verified 100% data completeness** — N/A-by-design registry (spec `016`), Wilds taxonomy +
+  reward-text links, MHR weapon/armor descriptions, P3rd armor descriptions, coatings /
+  skill-points N/A pins, 4-monster High-gap and ticket-coverage pins (specs `018`–`020`).
+- **Wilds part-break HP table** — 324 rows (263 HP + 61 hitzone-only) from wilds.mhdb.io.
+- **Wilds gather item sources** — 101 rows probed across 773 Fextra item pages.
+- **Charm trees** — collapsible families (weapons-style, expanded by default) for MHW + Wilds;
+  Wilds shows all 76 talisman families with no skill gate and no invented ranks/materials.
+- **Charm detail pages** (`charms/[id]`) — new `get_hunter_charm_detail` / `get_charm_detail`
+  commands; Forge/Upgrade materials moved out of the list into the detail.
+- **Skill-colored hunter-charm icons** — curated skill→color map (121 skills + aliases) plus a
+  generator producing 11 recolors from user-supplied line art (never Fextra/Capcom assets).
+- **Tray icon** — Show/Quit menu plus left-click show (`tray-icon` + `image-png`).
+- **Infinite scroll** — reusable `use:infiniteScroll` action (IntersectionObserver, 600px
+  preload) across lists, with per-group sentinels for weapons.
+- Specs `016`–`022`: platform scope decision record (Android/updater/tray/signing DEFERRED
+  with unblock lists), `$lib/` → `#lib/` import migration.
+
+### Fixed
+
+- **Weapon type selector 404s** — missing bare `charge-blade.png` + `insect-glaive.png`
+  synthesized from the white variant (14/14 slugs); audit script now covers the base slugs.
+- Quest-text overflow, tools back-button layout on detail routes, container normalization
+  (`max-w-5xl`), P3rd/MHR charm rows now navigate to the new detail pages.
+
+### Changed
+
+- SvelteKit 2 → 3, Vite 8, TypeScript 6, `bits-ui` dropped; `npm audit` 0 vulnerabilities.
+- `docs/data-coverage.md` regenerated; `data_patches` 36 → 37 (`mhw_charm_icons`).
+- Test suite 50 → 59 (part-break, gather, backfill, charm-detail tests); full suite green.
+
+### Known limitations
+
+- **macOS**: ad-hoc signed, **not notarized** (needs a paid Apple Developer account). Allow
+  once via System Settings → Privacy & Security.
+- **Windows**: installers are **unsigned**, so SmartScreen will warn until the file accrues
+  reputation.
+- **No auto-updater**: update by downloading a new release.
+
 ## [0.2.0] — 2026-10-20
 
 First release since 0.1.0. **0.1.1 was never published** — it was version-bumped in the repo but
@@ -109,6 +154,7 @@ never tagged, so this release covers everything from 0.1.0 forward.
 - Ships 7 artifacts: Windows `.exe` + `.msi`, macOS arm64 `.dmg` + `.app.tar.gz`, Linux `.deb`,
   `.rpm`, `.AppImage`.
 
-[Unreleased]: https://github.com/Seb-fd/mh-aio/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/Seb-fd/mh-aio/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/Seb-fd/mh-aio/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Seb-fd/mh-aio/compare/0.1.0...v0.2.0
 [0.1.0]: https://github.com/Seb-fd/mh-aio/releases/tag/0.1.0
